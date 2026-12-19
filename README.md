@@ -103,9 +103,11 @@ from our companion repo
 | 03 | [Persian digit conversion](examples/03-fa-digit/README.md) | Codepoint ranges pinned on both sides |
 | 04 | [Jalali leap year](examples/04-jalali-leap/README.md) | Calendar rule as a spec function (1403 leap, 1404 not) |
 
-Status, again honestly: **not compiled or proved by us** — syntax follows
-upstream's guide and agent skill, patterns traced per-example. See the warning
-box above.
+Status: **all four compiled and proved 2026-12-19** with the unofficial
+[rattleup](https://github.com/mikamika06/rattleup) prebuilt toolchain
+(upstream commit `3237c1496bb7`, checksums verified; compiler binary
+unverified, library proofs on trust). Log:
+[research/compile-log.md](research/compile-log.md).
 
 ## Who this is for
 

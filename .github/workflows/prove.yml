@@ -1,0 +1,66 @@
+name: Prove examples (Rattle contracts)
+
+# Re-proves every example with the pinned unofficial rattleup toolchain.
+# Rattle is a research preview; the compiler binary is unverified and its
+# recorded library proofs are taken on trust (see research/compile-log.md).
+
+on:
+  push:
+    paths: ["examples/**", ".github/workflows/prove.yml"]
+  pull_request:
+    paths: ["examples/**", ".github/workflows/prove.yml"]
+  schedule:
+    - cron: "17 5 * * 6" # weekly, Saturday 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RATTLEUP_URL: https://github.com/mikamika06/rattleup/releases/download/rattle-3237c1496/rattle-x86_64-linux.tar.zst
+  RATTLEUP_SHA256: 71fce15c5c67b74e81a5236d9e5d1a3018adb6ad7244cd82bafa6cd810b3d78f
+
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache pinned rattleup archive
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: rattle-x86_64-linux.tar.zst
+          key: rattleup-rattle-3237c1496-${{ env.RATTLEUP_SHA256 }}
+
+      - name: Download pinned rattleup archive
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: curl -fL --retry 3 -o rattle-x86_64-linux.tar.zst "$RATTLEUP_URL"
+
+      - name: Verify SHA-256 and extract
+        run: |
+          echo "$RATTLEUP_SHA256  rattle-x86_64-linux.tar.zst" | sha256sum -c -
+          mkdir -p "$HOME/rattleup"
+          tar --zstd -xf rattle-x86_64-linux.tar.zst -C "$HOME/rattleup"
+          ls "$HOME/rattleup"
+
+      - name: Prove all examples (each test program must exit 7)
+        run: |
+          export PATH="$HOME/rattleup/rattle-x86_64-linux/bin:$PATH"
+          fail=0
+          for d in examples/*/; do
+            [ -f "$d/src/main.rt" ] || continue
+            name=$(basename "$d")
+            extra=""
+            [ "$name" = "02-binary-search" ] && extra="--name binary_search"
+            echo "::group::prove $name"
+            set +e
+            rattle-run --proved --threads 2 $extra "$d"
+            code=$?
+            set -e
+            echo "$name exit=$code (expected 7)"
+            [ "$code" -eq 7 ] || fail=1
+            echo "::endgroup::"
+          done
+          exit $fail

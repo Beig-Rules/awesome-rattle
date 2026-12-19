@@ -14,6 +14,5 @@ use std.List.Perm
 from std.Path use ap, subst, sym, ◌∙◌
 
 -- Default tactic, following skills/rattle/SKILL.md in anthropics/rattle.
--- TODO-verify: not compiled by the authors (see README honesty box);
--- open goals, if any, are answered here one at a time.
+-- Verified 2026-12-19 with rattleup rattle-3237c1496 (see research/compile-log.md).
 pub ruleset default_tactic = (auto)

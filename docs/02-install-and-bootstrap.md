@@ -1,6 +1,8 @@
-# 02 — Install & bootstrap
+# 02 — Install Rattle: bootstrap the compiler & AnTT (hardware, commands)
 
 ← [01 — What is Rattle?](01-what-is-rattle.md) · Next: [03 — Language tour](03-language-tour.md)
+
+*How to install and run the Rattle programming language: bootstrap hardware, exact commands, and the lighter AnTT-only path.*
 
 There is no installer and there are no release binaries. You either bootstrap
 the compiler from source on a large x86-64 Linux machine, or you take the

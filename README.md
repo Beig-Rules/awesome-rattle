@@ -9,6 +9,8 @@
 [![Latest release](https://img.shields.io/github/v/release/Beig-Rules/awesome-rattle)](https://github.com/Beig-Rules/awesome-rattle/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/Beig-Rules/awesome-rattle/blob/main/LICENSE)
 [![Stars](https://img.shields.io/github/stars/Beig-Rules/awesome-rattle?style=social)](https://github.com/Beig-Rules/awesome-rattle)
+[![Prove examples](https://github.com/Beig-Rules/awesome-rattle/actions/workflows/prove.yml/badge.svg)](https://github.com/Beig-Rules/awesome-rattle/actions/workflows/prove.yml)
+[![Proved examples](https://img.shields.io/badge/proved%20examples-7-brightgreen.svg)](examples/README.md)
 
 > [!WARNING]
 > **Honest status, up front.** Rattle ([anthropics/rattle](https://github.com/anthropics/rattle),
@@ -19,11 +21,12 @@
 > compiler takes **4–6 hours on 12 cores with 32 GiB of RAM**. The frontend that
 > lowers source to MIR is **trusted**, and AnTT — the proof assistant everything
 > rests on — is **unverified** (upstream `rattle/docs/THREAT_MODEL.md`). Our own
-> machine (4 cores / 7 GiB) cannot bootstrap it, so **nothing in this repo was
-> compiled or proved by us**; every syntax claim is traced to an upstream file,
-> and uncertain spots are marked `TODO-verify`. If you have a big enough machine,
-> building the [examples](examples/README.md) and reporting the open goals is the
-> single most valuable contribution you can make.
+> machine (4 cores / 7 GiB) cannot bootstrap it; instead **all seven
+> [examples](examples/README.md) were compiled and proved** with the unofficial
+> [rattleup](https://github.com/mikamika06/rattleup) prebuilt toolchain
+> (checksums verified; compiler binary itself unverified) and CI re-proves them
+> on every push. Every other syntax claim is traced to an upstream file, and
+> uncertain spots are marked `TODO-verify`.
 
 ## Table of contents
 
@@ -92,7 +95,7 @@ cross-links its neighbours. Claims cite the upstream file they came from.
 
 ## Examples
 
-Four small, contract-first crates in [`examples/`](examples/README.md), mirrored
+Seven small, contract-first crates in [`examples/`](examples/README.md), mirrored
 from our companion repo
 [Beig-Rules/rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa):
 
@@ -102,8 +105,11 @@ from our companion repo
 | 02 | [Binary search](examples/02-binary-search/README.md) | Sortedness precondition; hit/miss postconditions |
 | 03 | [Persian digit conversion](examples/03-fa-digit/README.md) | Codepoint ranges pinned on both sides |
 | 04 | [Jalali leap year](examples/04-jalali-leap/README.md) | Calendar rule as a spec function (1403 leap, 1404 not) |
+| 05 | [Ledger core](examples/05-ledger-core/README.md) | Balance never negative; money conserved |
+| 06 | [Overflow-safe digit parser](examples/06-safe-parser/README.md) | Inputs/outputs range-pinned; cannot overflow |
+| 07 | [Jalali date validity](examples/07-jalali-date/README.md) | Month lengths + Esfand leap rule as a model |
 
-Status: **all four compiled and proved 2026-12-19** with the unofficial
+Status: **all seven compiled and proved 2026-12-19** (CI re-proves weekly) with the unofficial
 [rattleup](https://github.com/mikamika06/rattleup) prebuilt toolchain
 (upstream commit `3237c1496bb7`, checksums verified; compiler binary
 unverified, library proofs on trust). Log:
@@ -187,7 +193,7 @@ AnTT نوشته می‌شوند؛ یک دستیار اثبات (proof assistant)
 این ریپو نقشه‌ی کامل راه است: ۱۲ فصل از «Rattle چیست؟» تا نصب و بوت‌استرپ، تور زبان،
 قرارداد و اثبات، AnTT، زنجیره‌ی راستی‌آزمایی و شکاف‌های اعتماد، کاربردهای ایده‌آل و
 ضدکاربردها، ایده‌های پروژه‌ی رتبه‌بندی‌شده با اسکچ قرارداد، ابزارهای مکمل، پرسش‌های
-پرتکرار و افسانه‌ها، منابع بررسی‌شده و واژه‌نامه‌ی فارسی/انگلیسی. چهار مثال کوچک هم
+پرتکرار و افسانه‌ها، منابع بررسی‌شده و واژه‌نامه‌ی فارسی/انگلیسی. هفت مثال کوچک هم
 دارد: جمع اشباعی، جستجوی دودویی، تبدیل رقم فارسی و سال کبیسه‌ی جلالی. مسیر سبک‌تر
 برای شروع، یادگیری AnTT به‌تنهایی است: حدود ۱۵ دقیقه بیلد و ۹ گیگ رم. اگر ماشین
 بزرگی داری، بیلد کردن مثال‌ها و گزارش هدف‌های باز، ارزشمندترین کمکی است که می‌توانی

@@ -1,6 +1,6 @@
 # Examples — مثال‌ها
 
-Four small, contract-first Rattle crates. Each keeps the code tiny so the
+Seven small, contract-first Rattle crates. Each keeps the code tiny so the
 contract is the interesting part. Mirrored from the companion repo
 [Beig-Rules/rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa)
 (Rattle by Example — مثال‌های Rattle), where the same crates live with
@@ -9,7 +9,7 @@ Persian/English explanations; improvements should land in both places.
 > [!WARNING]
 > **Honest status.** Rattle is a research preview (not maintained, not
 > security audited, x86-64 Linux only; upstream bootstrap = 4–6 hours on
-> 12 cores with 32 GiB RAM). On 2026-12-19 **all four examples were compiled
+> 12 cores with 32 GiB RAM). On 2026-12-19 **all seven examples were compiled
 > and proved** on our 4-core/7 GiB VM with the unofficial
 > [rattleup](https://github.com/mikamika06/rattleup) prebuilt toolchain
 > (upstream commit `3237c1496bb7`; archive + compiler checksums verified
@@ -25,6 +25,9 @@ Persian/English explanations; improvements should land in both places.
 | 02 | [Binary search](02-binary-search/README.md) | Sortedness `requires`; hit/miss named `ensures` | `find` example, `skills/rattle/SKILL.md` |
 | 03 | [Persian digit conversion](03-fa-digit/README.md) | Codepoint ranges (ASCII ⇄ U+06F0..U+06F9) pinned both sides | Clause shapes, `rattle/docs/GUIDE.md` |
 | 04 | [Jalali leap year](04-jalali-leap/README.md) | 33-year cycle as spec function; 1403 leap, 1404 not | Bool-equality clauses, `skills/rattle/SKILL.md` |
+| 05 | [Ledger core](05-ledger-core/README.md) | `requires { amount ≤ balance }`; money conserved | Clause shapes, `rattle/docs/GUIDE.md` |
+| 06 | [Overflow-safe digit parser](06-safe-parser/README.md) | Digit ranges pinned; result ≤ 99 | Range clauses (example 03) |
+| 07 | [Jalali date validity](07-jalali-date/README.md) | Month-length model; Esfand 29/30 | Bool/model clauses (example 04) |
 
 ## Layout
 
@@ -55,6 +58,9 @@ rattle-run --proved examples/01-saturating-add
 rattle-run --proved --name binary_search examples/02-binary-search
 rattle-run --proved examples/03-fa-digit
 rattle-run --proved examples/04-jalali-leap
+rattle-run --proved examples/05-ledger-core
+rattle-run --proved examples/06-safe-parser
+rattle-run --proved examples/07-jalali-date
 # each exits 7: proved, test in main passed
 ```
 
@@ -65,11 +71,10 @@ Bazel layout (`MODULE.bazel` here follows upstream `rattle/tests/outside`).
 
 ## مثال‌ها به فارسی
 
-چهار مثال کوچک و قراردادمحور: جمع اشباعی (سرریز روی سقف می‌ایستد)، جستجوی دودویی
-(پیش‌شرط مرتب بودن و پس‌شرط یافت‌شدن/نشدن)، تبدیل رقم فارسی و انگلیسی با بازه‌های
-قفل‌شده، و سال کبیسه‌ی جلالی با قاعده‌ی چرخه‌ی ۳۳ ساله (۱۴۰۳ کبیسه، ۱۴۰۴ نیست).
+هفت مثال کوچک و قراردادمحور: جمع اشباعی، جستجوی دودویی، تبدیل رقم فارسی،
+سال کبیسه‌ی جلالی، هسته‌ی دفترکل، پارسِر امن ارقام و اعتبار تاریخ جلالی.
 این مثال‌ها از ریپوی همراه [rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa)
-آینه شده‌اند. هر چهار مثال در ۱۹ دسامبر ۲۰۲۶ با تولچین آماده‌ی غیررسمی rattleup
+آینه شده‌اند. هر هفت مثال در ۱۹ دسامبر ۲۰۲۶ با تولچین آماده‌ی غیررسمی rattleup
 روی ماشین ۴ هسته‌ای/۷ گیگی ما کامپایل و اثبات شدند (لاگ کامل در
 research/compile-log.md).
 

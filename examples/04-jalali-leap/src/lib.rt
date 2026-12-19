@@ -1,0 +1,15 @@
+#![targets("x86_64-linux")]
+
+// Jalali (Persian calendar) leap year, 33-year cycle rule:
+// leap iff year % 33 is one of 1, 5, 9, 13, 17, 22, 26, 30.
+// سال کبیسه‌ی جلالی با قاعده‌ی چرخه‌ی ۳۳ ساله؛ ۱۴۰۳ کبیسه است و ۱۴۰۴ نیست.
+// Pattern: ensures { result ≡ specs.… } with Bool equality, per skills/rattle/SKILL.md.
+#[total]
+pub fn is_jalali_leap(year: u32) -> bool
+    ensures { result ≡ specs.is_leap year }
+{
+    match year % 33 {
+        1 | 5 | 9 | 13 | 17 | 22 | 26 | 30 => true,
+        _ => false,
+    }
+}

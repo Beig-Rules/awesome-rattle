@@ -1,0 +1,13 @@
+"""Use Rattle from this module, following upstream rattle/tests/outside.
+
+Adjust the path to where you cloned https://github.com/anthropics/rattle
+(the `rattle/` folder inside it), then build an example, e.g.:
+
+    bazel build //01-saturating-add:saturating_add
+"""
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "../../rattle/rattle",
+)

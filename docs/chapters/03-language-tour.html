@@ -8,7 +8,7 @@
 <meta name="keywords" content="Rattle programming language, Anthropic Rattle, AnTT, contracts, proofs, formal verification, زبان برنامه‌نویسی Rattle, آموزش رتل">
 <link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html">
 <link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html">
-<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html">
+<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/fa.html">
 <link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="awesome-rattle">
@@ -20,7 +20,8 @@
 <meta name="twitter:title" content="03 — Rattle language tour: ownership, linear types &amp; proof goals">
 <meta name="twitter:description" content="A tour of the Rattle programming language for Rust programmers: ownership, linear types, threads, SIMD and what is missing.">
 <meta name="twitter:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "03 — Rattle language tour: ownership, linear types & proof goals", "description": "A tour of the Rattle programming language for Rust programmers: ownership, linear types, threads, SIMD and what is missing.", "url": "https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html", "inLanguage": ["en", "fa"], "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Beig-Rules", "url": "https://github.com/Beig-Rules"}, "isPartOf": {"@type": "WebSite", "name": "awesome-rattle", "url": "https://beig-rules.github.io/awesome-rattle/"}, "about": ["Rattle programming language", "Anthropic", "AnTT", "formal verification"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "03 — Rattle language tour: ownership, linear types & proof goals", "description": "A tour of the Rattle programming language for Rust programmers: ownership, linear types, threads, SIMD and what is missing.", "url": "https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html", "inLanguage": ["en", "fa"], "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Beig-Rules", "url": "https://github.com/Beig-Rules"}, "publisher": {"@type": "Person", "name": "Beig-Rules", "url": "https://github.com/Beig-Rules"}, "isPartOf": {"@type": "WebSite", "name": "awesome-rattle", "url": "https://beig-rules.github.io/awesome-rattle/"}, "about": ["Rattle programming language", "Anthropic", "AnTT", "formal verification"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "awesome-rattle — Rattle guide A to Z", "item": "https://beig-rules.github.io/awesome-rattle/"}, {"@type": "ListItem", "position": 2, "name": "Chapters", "item": "https://beig-rules.github.io/awesome-rattle/#chapters"}, {"@type": "ListItem", "position": 3, "name": "03 — Rattle language tour: ownership, linear types & proof goals", "item": "https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html"}]}</script>
 <style>
 body{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}
 main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
@@ -31,11 +32,13 @@ blockquote{border-inline-start:4px solid #f5b301;margin:16px 0;padding:4px 16px;
 nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}
 footer{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}
 [dir=rtl]{font-family:Tahoma,system-ui,sans-serif}
+.meta{color:#9db4dd;font-size:.92em}
 </style>
 </head>
 <body>
 <nav class="top"><a href="../">awesome-rattle — Rattle guide A to Z</a> <a href="01-what-is-rattle.html">01</a> · <a href="02-install-and-bootstrap.html">02</a> · <a href="03-language-tour.html">03</a> · <a href="04-contracts-and-proofs.html">04</a> · <a href="05-antt-proof-assistant.html">05</a> · <a href="06-verification-chain-and-trust-gaps.html">06</a> · <a href="07-ideal-use-cases.html">07</a> · <a href="08-project-ideas.html">08</a> · <a href="09-complementary-tools.html">09</a> · <a href="10-faq-and-myths.html">10</a> · <a href="11-community-and-resources.html">11</a> · <a href="12-glossary-fa-en.html">12</a></nav>
 <main>
+<p class="meta">By <a href="https://github.com/Beig-Rules" rel="author">Beig-Rules</a> · Last updated <time datetime="2026-12-19">2026-12-19</time> · <a href="../fa.html" lang="fa">نسخه فارسی راهنما</a></p>
 <h1>03 — Rattle language tour: ownership, linear types &amp; proof goals</h1>
 <p>← <a href="02-install-and-bootstrap.html">02 — Install &amp; bootstrap</a> · Next: <a href="04-contracts-and-proofs.html">04 — Contracts &amp; proofs</a></p>
 <p><em>A tour of the Rattle programming language for Rust programmers: ownership, linear types, threads, SIMD and what is missing.</em></p>
@@ -83,6 +86,13 @@ pub fn at(&amp;self, index: usize) -&gt; &amp;T
 <h2 lang="fa" dir="rtl">خلاصه فارسی</h2>
 <p lang="fa" dir="rtl">Rattle برای برنامه‌نویس Rust آشناست: مالکیت، <code>&amp;</code> و <code>&amp;mut</code>، ساختار، enum، جنریک و trait. تفاوت‌های کلیدی: عملگرها به‌جای چک زمان اجرا «هدف اثبات» می‌سازند (<code>a + b</code> یعنی باید ثابت کنی سرریز نمی‌شود؛ <code>a[i]</code> یعنی شاخص داخل بازه است)؛ تایپ‌ها به‌طور پیش‌فرض خطی‌اند (دقیقاً یک‌بار مصرف) مگر <code>Drop</code> یا <code>Copy</code> باشند؛ panic بدون unwinding پروسه را می‌کشد؛ <code>unsafe</code> هم راستی‌آزمایی می‌شود ولی اثبات دستی می‌خواهد. یک گویش Rust هم دارد برای شروع بدون قرارداد. چیزهای غایب مهم: ماکروی procedural، پکیج‌منیجر، اجرای پروسه‌ی دیگر، <code>mmap</code> و قرارداد تابعی برای بیشتر کتابخانه.</p>
 <p><a href="02-install-and-bootstrap.html">← Previous chapter</a> <a href="04-contracts-and-proofs.html">Next chapter →</a></p>
+<section aria-label="Related chapters">
+<h2>Related chapters</h2>
+<ul><li><a href="04-contracts-and-proofs.html">04 — Rattle contracts &amp; proofs: requires, ensures, invariants</a></li><li><a href="01-what-is-rattle.html">01 — What is the Rattle programming language? (Anthropic, contracts &amp; proofs)</a></li><li><a href="05-antt-proof-assistant.html">05 — AnTT proof assistant: Rattle&#x27;s cubical type theory</a></li></ul>
+<p>New to Rattle? Start with <a href="../install-rattle.html">how to install and run Rattle</a>,
+compare it in <a href="../rattle-vs-rust.html">Rattle vs Rust</a>, or read the
+<a href="../fa.html" lang="fa">آموزش فارسی زبان برنامه‌نویسی Rattle</a>.</p>
+</section>
 </main>
 <footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
 </body>

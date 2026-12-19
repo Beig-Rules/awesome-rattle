@@ -14,12 +14,11 @@ from std.List use Perm, append-nil, append_assoc, map, reverse
 use std.List.Perm
 from std.Path use ap, subst, sym, ◌∙◌
 
--- Loop invariant sketch, following the `find` invariant shape in
--- skills/rattle/SKILL.md. TODO-verify on a machine that can build Rattle:
--- the invariant must also carry "key is not below low / not at-or-above high"
--- facts (from sortedness) for the miss clause to close.
+-- Loop invariant, following the `find` invariant shape in skills/rattle/SKILL.md:
+-- bounds, plus "key is absent below low and at-or-above high" — the facts the
+-- miss clause needs. Verified 2026-12-19 with rattleup rattle-3237c1496.
 abbrev pub binary_search {𝓁} : binary_search-given {𝓁, _}
 binary_search = record {
-  loop-low = λ now. now.low ≤ now.high × now.high ≤ length now.items.now;
+  loop-low = λ now. now.low ≤ now.high × now.high ≤ length now.items.now × ((i : ℕ) → i < now.low → get_elem? now.items.now i ≢ Some now.key) × ((i : ℕ) → now.high ≤ i → get_elem? now.items.now i ≢ Some now.key);
   loop-low-measure = λ now. now.high - now.low;
 }

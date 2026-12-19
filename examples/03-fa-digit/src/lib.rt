@@ -1,0 +1,22 @@
+#![targets("x86_64-linux")]
+
+// ASCII digit <-> Persian digit (۰۱۲۳۴۵۶۷۸۹, U+06F0..U+06F9) by codepoint offset.
+// تبدیل رقم انگلیسی و فارسی با جابه‌جایی کدپوینت؛ قرارداد، بازه‌ی ورودی و خروجی را قفل می‌کند.
+// Offset: 0x06F0 - 0x30 = 1728. Pattern: requires/ensures from rattle/docs/GUIDE.md.
+#[total]
+pub fn ascii_to_fa(c: u32) -> u32
+    requires { 48 ≤ c × c ≤ 57 }
+    ensures { result ≡ c + 1728 }
+    ensures in_fa_range { 1776 ≤ result × result ≤ 1785 }
+{
+    c + 1728
+}
+
+#[total]
+pub fn fa_to_ascii(c: u32) -> u32
+    requires { 1776 ≤ c × c ≤ 1785 }
+    ensures { result ≡ c - 1728 }
+    ensures in_ascii_range { 48 ≤ result × result ≤ 57 }
+{
+    c - 1728
+}

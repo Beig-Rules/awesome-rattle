@@ -1,0 +1,152 @@
+# 🐍 awesome-rattle — Rattle, A to Z
+
+**Rattle is Anthropic's Rust-like verified language: functions carry `requires`/`ensures` contracts written in the AnTT proof assistant.**
+**The compiler turns contracts into proof obligations and carries the guarantee through a verified backend, down to the executable's x86 bytes.**
+**This repo is the missing field guide: what it is, how to build it, how to write and prove programs, where it shines, and what to build with it.**
+
+[![Latest release](https://img.shields.io/github/v/release/Beig-Rules/awesome-rattle)](https://github.com/Beig-Rules/awesome-rattle/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/Beig-Rules/awesome-rattle/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/Beig-Rules/awesome-rattle?style=social)](https://github.com/Beig-Rules/awesome-rattle)
+
+> [!WARNING]
+> **Honest status, up front.** Rattle ([anthropics/rattle](https://github.com/anthropics/rattle),
+> released 17 Dec 2026, Apache-2.0) is a **research preview: not maintained, not
+> accepting contributions, not security audited, and explicitly not for production
+> or for verifying untrusted code** (upstream `README.md`). It targets **x86-64
+> Linux only** (no glibc), ships **no release binaries**, and bootstrapping the
+> compiler takes **4–6 hours on 12 cores with 32 GiB of RAM**. The frontend that
+> lowers source to MIR is **trusted**, and AnTT — the proof assistant everything
+> rests on — is **unverified** (upstream `rattle/docs/THREAT_MODEL.md`). Our own
+> machine (4 cores / 7 GiB) cannot bootstrap it, so **nothing in this repo was
+> compiled or proved by us**; every syntax claim is traced to an upstream file,
+> and uncertain spots are marked `TODO-verify`. If you have a big enough machine,
+> building the [examples](examples/README.md) and reporting the open goals is the
+> single most valuable contribution you can make.
+
+## Table of contents
+
+- [Quickstart](#quickstart)
+- [Chapters](#chapters)
+- [Examples](#examples)
+- [Who this is for](#who-this-is-for)
+- [خلاصه فارسی کامل](#خلاصه-فارسی-کامل)
+
+## Quickstart
+
+You need x86-64 Linux with AVX2, 16 GiB of RAM to *use* the compiler, 32 GiB +
+rustup + ~10 GB of disk to *bootstrap* it, plus gcc and
+[Bazelisk](https://bazel.build/install/bazelisk) installed as `bazel`
+(upstream `rattle/README.md`). Exact upstream commands:
+
+```sh
+git clone https://github.com/anthropics/rattle
+cd rattle/rattle
+(cd ../antt && rustup target add x86_64-unknown-linux-musl)
+./bootstrap.sh        # 4-6 hours on 12 cores, 32 GiB RAM; result: build/rattle
+echo hello | bazel run //tests/programs/cat   # prove + run a program that copies stdin
+```
+
+No big machine? The lighter path is **AnTT alone**: ~15 minutes and 9 GiB of RAM
+with Cargo (upstream `antt/README.md`) — enough to learn contracts, specs and
+proofs, which is most of the skill. Full sizing, cloud-VM recipes and cost-saving
+tips: [02 — Install & bootstrap](docs/02-install-and-bootstrap.md).
+
+A first taste — the `max` example from upstream `rattle/docs/GUIDE.md`:
+
+```rattle
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
+```
+
+`#[total]` = never panics and terminates. `ensures` is an AnTT proposition about
+the mathematical values: "the result equals the larger of `x` and `y`", where
+`larger` is defined in the crate's `specs/Lib.antt`. Building the crate *is*
+verifying it: the build fails unless every proof checks.
+
+## Chapters
+
+| # | Chapter | What you get |
+|---|---|---|
+| 01 | [What is Rattle?](docs/01-what-is-rattle.md) | The three goals, the demos (verified zlib, ray tracer, compiler), repo map, Rattle vs Rust/Lean/Agda |
+| 02 | [Install & bootstrap](docs/02-install-and-bootstrap.md) | Hardware table, exact commands, cloud-VM sizing, cost-saving tips, the AnTT-only lighter path |
+| 03 | [Language tour](docs/03-language-tour.md) | Ownership, linear types, operators that need proofs, threads, SIMD, pinning/async, what's missing |
+| 04 | [Contracts & proofs](docs/04-contracts-and-proofs.md) | `requires`/`ensures`, invariants, models, goals, tactics, loop invariants, axioms |
+| 05 | [AnTT, the proof assistant](docs/05-antt-proof-assistant.md) | Cubical type theory, tactics, Mathlib translation, trusted base, learning path |
+| 06 | [Verification chain & trust gaps](docs/06-verification-chain-and-trust-gaps.md) | Source → MIR → verified backend → x86 model; every trusted link and known hole |
+| 07 | [Ideal use cases](docs/07-ideal-use-cases.md) | Ranked fits with reasoning — and honest anti-use-cases |
+| 08 | [Project ideas](docs/08-project-ideas.md) | Ranked buildable projects, each with a contract sketch |
+| 09 | [Complementary tools](docs/09-complementary-tools.md) | Bazel/Bazelisk, musl target, agent skills (Claude/Cursor), CI design, editor setup, proof debugging |
+| 10 | [FAQ & myths](docs/10-faq-and-myths.md) | "Is it production-ready?" "Does verified mean bug-free?" and other traps |
+| 11 | [Community & resources](docs/11-community-and-resources.md) | Only links verified to exist: upstream docs, demos, skills, related work |
+| 12 | [Glossary fa/en](docs/12-glossary-fa-en.md) | English ⇄ Persian glossary of every term used in this guide |
+
+Every chapter is English with a Persian summary (خلاصه فارسی) at the end, and
+cross-links its neighbours. Claims cite the upstream file they came from.
+
+## Examples
+
+Four small, contract-first crates in [`examples/`](examples/README.md), mirrored
+from our companion repo
+[Beig-Rules/rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa):
+
+| # | Example | Contract idea |
+|---|---|---|
+| 01 | [Saturating addition](examples/01-saturating-add/README.md) | Result equals a mathematical model; overflow saturates |
+| 02 | [Binary search](examples/02-binary-search/README.md) | Sortedness precondition; hit/miss postconditions |
+| 03 | [Persian digit conversion](examples/03-fa-digit/README.md) | Codepoint ranges pinned on both sides |
+| 04 | [Jalali leap year](examples/04-jalali-leap/README.md) | Calendar rule as a spec function (1403 leap, 1404 not) |
+
+Status, again honestly: **not compiled or proved by us** — syntax follows
+upstream's guide and agent skill, patterns traced per-example. See the warning
+box above.
+
+## Who this is for
+
+- **Rust programmers** curious what "the compiler proves it" actually looks like
+  when the proof reaches the machine code.
+- **Formal-methods people** who want the trust-gap map before the hype.
+- **AI-agent builders**: Rattle ships agent skills (`skills/rattle`,
+  `skills/antt`) and is explicitly designed for agent-authored code and proofs.
+- **Persian-speaking developers**: every chapter ends with a Persian summary, and
+  the glossary + examples use Persian digits and the Jalali calendar as worked
+  material.
+
+Not for: anyone shipping production software on Rattle today. See
+[07 — Ideal use cases](docs/07-ideal-use-cases.md) for the honest boundary.
+
+## خلاصه فارسی کامل
+
+Rattle زبان تازه‌ی Anthropic است (۱۷ دسامبر ۲۰۲۶، لایسنس Apache-2.0): شبیه Rust،
+ولی برای هر تابع «قرارداد» می‌نویسی — `requires` یعنی پیش‌شرطی که فراخواننده باید
+اثبات کند و `ensures` یعنی پس‌شرطی که تابع تضمین می‌کند. قراردادها و اثبات‌ها در
+AnTT نوشته می‌شوند؛ یک دستیار اثبات (proof assistant) که مثل Lean و Agda کار
+می‌کند. کامپایلر قراردادها را به «هدف‌های اثبات» تبدیل می‌کند و تضمین را از راه یک
+بک‌اند راستی‌آزمایی‌شده تا بایت‌های اجرایی x86 پایین می‌برد؛ یعنی اگر بیلد سبز شود،
+برنامه دقیقاً همان کاری را می‌کند که قراردادش می‌گوید — دست‌کم نسبت به مدل ریاضی
+پردازنده و لینوکس.
+
+اما صادقانه: Rattle یک **پیش‌نمایش پژوهشی** است؛ نگهداری نمی‌شود، ممیزی امنیتی
+نشده، برای تولید (production) نیست، فقط روی لینوکس x86-64 کار می‌کند، باینری آماده
+ندارد و ساختن کامپایلرش ۴ تا ۶ ساعت روی ۱۲ هسته با ۳۲ گیگ رم طول می‌کشد. فرانت‌اند
+کامپایلر «مورد اعتماد» است (اثبات نشده) و خود AnTT هم راستی‌آزمایی نشده است. ماشین
+ما (۴ هسته، ۷ گیگ رم) از پس بوت‌استرپ برنمی‌آید، پس هیچ‌کدام از مثال‌های این ریپو
+توسط ما کامپایل یا اثبات نشده‌اند؛ سینتکسشان از گاید و اسکیل رسمی پروژه برداشته شده
+و هرجا مطمئن نبودیم `TODO-verify` گذاشته‌ایم.
+
+این ریپو نقشه‌ی کامل راه است: ۱۲ فصل از «Rattle چیست؟» تا نصب و بوت‌استرپ، تور زبان،
+قرارداد و اثبات، AnTT، زنجیره‌ی راستی‌آزمایی و شکاف‌های اعتماد، کاربردهای ایده‌آل و
+ضدکاربردها، ایده‌های پروژه‌ی رتبه‌بندی‌شده با اسکچ قرارداد، ابزارهای مکمل، پرسش‌های
+پرتکرار و افسانه‌ها، منابع بررسی‌شده و واژه‌نامه‌ی فارسی/انگلیسی. چهار مثال کوچک هم
+دارد: جمع اشباعی، جستجوی دودویی، تبدیل رقم فارسی و سال کبیسه‌ی جلالی. مسیر سبک‌تر
+برای شروع، یادگیری AnTT به‌تنهایی است: حدود ۱۵ دقیقه بیلد و ۹ گیگ رم. اگر ماشین
+بزرگی داری، بیلد کردن مثال‌ها و گزارش هدف‌های باز، ارزشمندترین کمکی است که می‌توانی
+بکنی.
+
+---
+
+© 2026 [Beig-Rules](https://github.com/Beig-Rules) — follow for more verified-software and Persian/RTL tools, and ⭐ star this repo if the guide saved you a weekend.
+© ۲۰۲۶ [Beig-Rules](https://github.com/Beig-Rules) — برای ابزارهای فارسی/RTL و نرم‌افزار راستی‌آزمایی‌شده بیشتر فالو کنید و اگر این راهنما به کارتان آمد ⭐ بدهید.

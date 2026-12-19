@@ -1,0 +1,16 @@
+name: Bug / broken proof
+description: Something is wrong, unclear, or no longer proves
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Exact command, output, and which example/chapter. Rattle is a research preview, so compiler quirks are welcome reports too.
+    validations:
+      required: true
+  - type: input
+    id: toolchain
+    attributes:
+      label: Toolchain
+      description: rattleup release or upstream commit, OS/CPU

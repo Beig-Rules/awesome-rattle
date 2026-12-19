@@ -2,18 +2,13 @@ from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 
 from Rattle.core.specs.Lemmas.Auto use auto
-from Prim.Native.Nat use suc, zero
-from RattleGenerated.Prelude use
-    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
-    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
-    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
-from native.List use
-    elements, get_elem?, get_elem?-eq-get_or, get_elem?-eq-none, get_or, lengths, replicate, set
-from std.List use Perm, append-nil, append_assoc, map, reverse
-use std.List.Perm
-from std.Path use ap, subst, sym, ◌∙◌
+from native.List use get_elem?-eq-none
+from Rattle.binary_search.crate.needs use binary_search-loop-low-init-goal, binary_search-loop-low-preserved-goal
 
--- Default tactic, following skills/rattle/SKILL.md in anthropics/rattle.
--- TODO-verify: not compiled by the authors (see README honesty box);
--- open goals, if any, are answered here one at a time.
 pub ruleset default_tactic = (auto)
+
+pub binary_search-loop-low-init {𝓁} : binary_search-loop-low-init-goal {𝓁}
+binary_search-loop-low-init known = grind (get_elem?-eq-none known.args.items.now)
+
+pub binary_search-loop-low-preserved {𝓁} : binary_search-loop-low-preserved-goal {𝓁}
+binary_search-loop-low-preserved known = grind (get_elem?-eq-none known.args.items.now)

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 — Ideal use cases for the Rattle programming language | Rattle Programming Language Guide — آموزش زبان رتل</title>
+<meta name="description" content="Where Rattle shines and where it does not: ranked use cases and honest anti-use-cases for Anthropic&#x27;s verified language. — Rattle programming language guide in English with Persian summary (آموزش زبان برنامه‌نویسی Rattle / رتل).">
+<meta name="keywords" content="Rattle programming language, Anthropic Rattle, AnTT, contracts, proofs, formal verification, زبان برنامه‌نویسی Rattle, آموزش رتل">
+<link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/chapters/07-ideal-use-cases.html">
+<link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/chapters/07-ideal-use-cases.html">
+<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/chapters/07-ideal-use-cases.html">
+<link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/chapters/07-ideal-use-cases.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="awesome-rattle">
+<meta property="og:title" content="07 — Ideal use cases for the Rattle programming language">
+<meta property="og:description" content="Where Rattle shines and where it does not: ranked use cases and honest anti-use-cases for Anthropic&#x27;s verified language.">
+<meta property="og:url" content="https://beig-rules.github.io/awesome-rattle/chapters/07-ideal-use-cases.html">
+<meta property="og:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="07 — Ideal use cases for the Rattle programming language">
+<meta name="twitter:description" content="Where Rattle shines and where it does not: ranked use cases and honest anti-use-cases for Anthropic&#x27;s verified language.">
+<meta name="twitter:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "07 — Ideal use cases for the Rattle programming language", "description": "Where Rattle shines and where it does not: ranked use cases and honest anti-use-cases for Anthropic's verified language.", "url": "https://beig-rules.github.io/awesome-rattle/chapters/07-ideal-use-cases.html", "inLanguage": ["en", "fa"], "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Beig-Rules", "url": "https://github.com/Beig-Rules"}, "isPartOf": {"@type": "WebSite", "name": "awesome-rattle", "url": "https://beig-rules.github.io/awesome-rattle/"}, "about": ["Rattle programming language", "Anthropic", "AnTT", "formal verification"]}</script>
+<style>
+body{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}
+main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
+a{color:#38e1ff} code{background:#0d1b36;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0a1730;padding:16px;border-radius:12px;overflow-x:auto} pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto} th,td{border:1px solid #22355e;padding:8px 10px;text-align:left}
+blockquote{border-inline-start:4px solid #f5b301;margin:16px 0;padding:4px 16px;background:#0a1730;border-radius:0 10px 10px 0}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}
+footer{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}
+[dir=rtl]{font-family:Tahoma,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../">awesome-rattle — Rattle guide A to Z</a> <a href="01-what-is-rattle.html">01</a> · <a href="02-install-and-bootstrap.html">02</a> · <a href="03-language-tour.html">03</a> · <a href="04-contracts-and-proofs.html">04</a> · <a href="05-antt-proof-assistant.html">05</a> · <a href="06-verification-chain-and-trust-gaps.html">06</a> · <a href="07-ideal-use-cases.html">07</a> · <a href="08-project-ideas.html">08</a> · <a href="09-complementary-tools.html">09</a> · <a href="10-faq-and-myths.html">10</a> · <a href="11-community-and-resources.html">11</a> · <a href="12-glossary-fa-en.html">12</a></nav>
+<main>
+<h1>07 — Ideal use cases for the Rattle programming language</h1>
+<p>← <a href="06-verification-chain-and-trust-gaps.html">06 — Verification chain &amp; trust gaps</a> · Next: <a href="08-project-ideas.html">08 — Project ideas</a></p>
+<p><em>Where Rattle shines and where it does not: ranked use cases and honest anti-use-cases for Anthropic&#x27;s verified language.</em></p>
+<p>Rattle is a research preview, so &quot;ideal use case&quot; means: where does spending proof effort buy the most, <em>given</em> x86-64-Linux-only, no package registry, an incomplete stdlib, and an unmaintained toolchain? Ranked by (correctness value × fit with what exists today) ÷ proof effort. Concrete projects per slot are in <a href="08-project-ideas.html">08</a>.</p>
+<h2>The ranking</h2>
+<h3>1. Small, pure, high-stakes cores — parsers, codecs, arithmetic kernels</h3>
+<p>The sweet spot. Pure functions over bytes/numbers with a crisp mathematical spec: <code>ensures { result ≡ specs.decode input }</code>, round-trip properties (<code>decode (encode x) ≡ x</code>), range invariants. Proof effort is bounded, the spec is the documentation, and the verified backend means the fast path (SIMD included) is inside the theorem — upstream&#x27;s verified zlib is the existence proof, AVX-512 assembly and all. If a bug here corrupts data or opens a security hole, proof beats tests because the input space is the attack surface.</p>
+<h3>2. Money / ledger / accounting arithmetic</h3>
+<p>Saturating/checked arithmetic, rounding rules, balance invariants (<code>sum debits ≡ sum credits</code>), no-negative-balance models. The spec is short, the cost of an overflow or rounding bug is real money, and totality (never panics, always terminates) is exactly the property you want. Our <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">saturating-add example</a> is the atom of this category.</p>
+<h3>3. Calendar, locale and text-normalization cores</h3>
+<p>Date rules, digit systems, normalization tables: finite, specifiable, notoriously edge-case-ridden, and usually &quot;obviously correct&quot; until they aren&#x27;t. A Jalali leap-year rule or a Persian-digit range pinned by contract (<a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">examples 03</a>, <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">04</a>) shows the pattern: the contract <em>is</em> the regression test that can never be deleted. Especially valuable for RTL/locale logic where the bug class is silent data mangling.</p>
+<h3>4. Verified data-structure / algorithm kernels</h3>
+<p>Binary search, sorting with permutation postconditions (<code>Perm</code> is in the prelude imports), ring buffers, priority queues, rate limiters. Sortedness preconditions and hit/miss postconditions (<a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">example 02</a>) are the canonical shape. Effort is moderate — loop invariants are the work — and the result is a component other code can trust by contract alone.</p>
+<h3>5. Agent-written code with machine-checked contracts</h3>
+<p>Rattle&#x27;s stated design centre: LLMs write code, contracts state intent, AnTT checks the proof, nobody has to trust the model&#x27;s prose. The shipped agent skills (<code>skills/rattle</code>, <code>skills/antt</code>) plus the goal-printing build loop make this concrete today. Ideal for experimenting with &quot;specify → generate → prove&quot; pipelines on small components, and for studying where models fail at invariants vs. implementation.</p>
+<h3>6. Learning formal methods with a systems flavour</h3>
+<p>If Lean/Agda feel like mathematics and you want proofs attached to Rust-shaped code, Rattle + AnTT is a uniquely direct route: contracts on functions you would actually write, tactics that close routine goals, and a primer-driven AnTT on-ramp that needs no 32 GiB bootstrap (<a href="02-install-and-bootstrap.html">02</a>, <a href="05-antt-proof-assistant.html">05</a>).</p>
+<h3>7. Research: verified compilation, OS kernels, runtimes</h3>
+<p>Upstream names kernels/drivers/runtimes/distributed systems as the ambition, and the x86 model boots Linux. As <em>research</em> this is ideal territory — freestanding targets, hardware models, effect systems, liveness/constant-time are all listed open questions. As engineering delivery it is not (below).</p>
+<h2>Anti-use-cases (honest list)</h2>
+<ul><li><strong>Production deployment.</strong> Unmaintained, unaudited, known holes, upstream explicitly says don&#x27;t. Full stop.</li><li><strong>Verifying untrusted or malicious code.</strong> Also explicitly excluded; hostile source/build files/caches are outside the threat model.</li><li><strong>Anything needing other platforms.</strong> No ARM, no macOS/Windows, no glibc, no freestanding/kernel target yet. If it must run elsewhere, Rattle can&#x27;t be the implementation language today.</li><li><strong>Apps needing a rich ecosystem.</strong> No package registry, no proc macros, no build scripts, stdlib missing rarer methods, can&#x27;t spawn processes, no <code>mmap</code>/<code>io_uring</code>. Web services, GUIs, CLIs with heavy dependencies: no.</li><li><strong>FFI-heavy integration.</strong> Foreign contracts are axioms; one false axiom voids everything and the theorem stops at MIR. Wrapping a big C library gives you the <em>appearance</em> of verification with the substance removed.</li><li><strong>Timing/side-channel-sensitive crypto as a guarantee.</strong> Constant-time is an open question; a verified program may leak through timing. (A verified <em>functional</em> core of a primitive is a fine experiment — see <a href="08-project-ideas.html">08</a> — but don&#x27;t claim side-channel resistance.)</li><li><strong>Large-team, long-lived codebases.</strong> No maintenance, no contributions accepted, syntax/semantics may be a dead end. Bus-factor and bit-rot risk are maximal.</li><li><strong>&quot;Prove the whole product.&quot;</strong> Contracts only pay where the spec is crisp. UI behaviour, business-rule soup, and IO-shaped logic have weak specs; proof effort there buys little. Verify the core, test the shell.</li></ul>
+<h2>The decision rule</h2>
+<p>Ask three questions. (1) Can I write the spec in AnTT shorter than the implementation, and would I trust the spec on sight? (2) Is a bug here expensive, silent, or security-relevant? (3) Does it fit x86-64 Linux, Bazel, and the current stdlib without FFI? Three yeses: Rattle-shaped. Any no: write it in Rust (or your stack), test it well, and keep the verified core small enough to actually finish proving.</p>
+<h2 lang="fa" dir="rtl">خلاصه فارسی</h2>
+<p lang="fa" dir="rtl">رتبه‌بندی کاربردها: ۱) هسته‌های کوچک و خالصِ پرریسک مثل پارسر و کدک (zlib رسمی نمونه‌اش است)؛ ۲) حساب پول و دفتر کل؛ ۳) تقویم و نرمال‌سازی متن و ارقام فارسی؛ ۴) الگوریتم و ساختمان‌داده با قرارداد؛ ۵) کد نوشته‌شده توسط ایجنت با قرارداد ماشین‌بررسی‌شده؛ ۶) یادگیری روش‌های صوری با طعم سیستم؛ ۷) پژوهش کامپایلر و کرنل. ضدکاربردها: تولید و استقرار واقعی، راستی‌آزمایی کد نامطمئن، پلتفرم‌های غیر از لینوکس x86-64، اکوسیستم غنی، FFI سنگین، و ادعای مقاومت کانال جانبی. قاعده: اگر spec کوتاه‌تر از پیاده‌سازی است، باگ گران و خاموش است و بدون FFI جا می‌شود، Rattle مناسب است؛ وگرنه هسته را کوچک نگه دار و بقیه را تست کن.</p>
+<p><a href="06-verification-chain-and-trust-gaps.html">← Previous chapter</a> <a href="08-project-ideas.html">Next chapter →</a></p>
+</main>
+<footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
+</body>
+</html>

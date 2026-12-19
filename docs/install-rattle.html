@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Install &amp; Run Rattle — Bootstrap, AnTT-only, or rattleup</title>
+<meta name="description" content="How to install and run the Rattle programming language: no official binaries — bootstrap the compiler (32 GiB RAM, 4–6 h), build AnTT alone (9 GiB), or use the unofficial rattleup prebuilt toolchain. Hardware table and exact commands.">
+<meta name="keywords" content="install Rattle, run Rattle, Rattle bootstrap, rattleup, AnTT install, Rattle compiler download, Anthropic Rattle setup, نصب Rattle, اجرای زبان رتل">
+<meta name="author" content="Beig-Rules">
+<link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/install-rattle.html">
+<link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/install-rattle.html">
+<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/fa.html">
+<link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/install-rattle.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="awesome-rattle">
+<meta property="og:title" content="How to Install &amp; Run Rattle">
+<meta property="og:description" content="Three honest routes: full bootstrap, AnTT-only, or the unofficial rattleup toolchain — hardware and exact commands.">
+<meta property="og:url" content="https://beig-rules.github.io/awesome-rattle/install-rattle.html">
+<meta property="og:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Install &amp; Run Rattle">
+<meta name="twitter:description" content="Bootstrap, AnTT-only, or rattleup: hardware table and exact commands for Anthropic's Rattle.">
+<meta name="twitter:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Install & Run Rattle — Bootstrap, AnTT-only, or rattleup","description":"Install and run Anthropic's Rattle programming language: bootstrap hardware and commands, the lighter AnTT-only path, and the unofficial rattleup prebuilt toolchain.","url":"https://beig-rules.github.io/awesome-rattle/install-rattle.html","inLanguage":["en","fa"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Beig-Rules","url":"https://github.com/Beig-Rules"},"isPartOf":{"@type":"WebSite","name":"awesome-rattle","url":"https://beig-rules.github.io/awesome-rattle/"},"about":["Rattle programming language","install Rattle","rattleup","AnTT","Anthropic"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"awesome-rattle — Rattle guide A to Z","item":"https://beig-rules.github.io/awesome-rattle/"},{"@type":"ListItem","position":2,"name":"How to install & run Rattle","item":"https://beig-rules.github.io/awesome-rattle/install-rattle.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can I download the Rattle compiler?","acceptedAnswer":{"@type":"Answer","text":"Anthropic publishes no release binaries. You either bootstrap from source (12 cores, 32 GiB RAM, 4–6 hours), build AnTT alone with Cargo (9 GiB, ~15 minutes), or use the unofficial rattleup prebuilt toolchain — verify its checksums and remember the binary itself is unverified."}},
+{"@type":"Question","name":"What hardware does Rattle need?","acceptedAnswer":{"@type":"Answer","text":"x86-64 Linux with AVX2. Bootstrapping needs 32 GiB RAM and about 4–6 hours on 12 cores; using the compiler needs 16 GiB; AnTT alone needs 9 GiB. It does not run on Windows or ARM."}},
+{"@type":"Question","name":"How do I run my first Rattle program?","acceptedAnswer":{"@type":"Answer","text":"After bootstrap, from rattle/rattle run: echo hello | bazel run //tests/programs/cat — it proves and runs a stdin-copying program. With rattleup, rattle-run --proved on a crate directory compiles and proves it; our seven examples are proved exactly that way in CI."}}
+]}
+</script>
+<style>
+body{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}
+main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
+a{color:#38e1ff} code{background:#0d1b36;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0a1730;padding:16px;border-radius:12px;overflow-x:auto} pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto} th,td{border:1px solid #22355e;padding:8px 10px;text-align:left}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}
+footer{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}
+[dir=rtl]{font-family:Tahoma,system-ui,sans-serif;line-height:2}
+.meta{color:#9db4dd;font-size:.92em}
+.warn{border-inline-start:4px solid #f5b301;background:#0a1730;padding:8px 16px;border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">awesome-rattle — Rattle guide A to Z</a> · <a href="fa.html" lang="fa">آموزش فارسی Rattle</a> · <a href="rattle-vs-rust.html">Rattle vs Rust</a> · <a href="chapters/02-install-and-bootstrap.html">Chapter 02: Install &amp; bootstrap</a></nav>
+<main>
+<p class="meta">By <a href="https://github.com/Beig-Rules" rel="author">Beig-Rules</a> · Last updated <time datetime="2026-12-19">2026-12-19</time></p>
+<h1>How to install and run Rattle</h1>
+<p>There is <strong>no installer and no official Rattle binary download</strong>: Anthropic's verified language (17 Dec 2026) ships as source only, for <strong>x86-64 Linux with AVX2</strong>. You have three honest routes — full bootstrap, AnTT-only, or the unofficial prebuilt toolchain — and this page gives the hardware and exact commands for each. Full detail, cloud-VM sizing and cost-saving tips: <a href="chapters/02-install-and-bootstrap.html">chapter 02: install &amp; bootstrap</a>.</p>
+
+<h2>Hardware requirements</h2>
+<table>
+<thead><tr><th>Task</th><th>CPU</th><th>RAM</th><th>Time (upstream)</th></tr></thead>
+<tbody>
+<tr><td>Bootstrap the compiler (<code>./bootstrap.sh</code>)</td><td>12 cores (reference)</td><td><strong>32 GiB</strong></td><td><strong>4–6 hours</strong></td></tr>
+<tr><td>Use the compiler (build/verify crates)</td><td>—</td><td>16 GiB</td><td>first build ≈ 5 min on 12 cores</td></tr>
+<tr><td>Build AnTT alone (Cargo)</td><td>—</td><td>9 GiB</td><td>≈ 15 minutes</td></tr>
+<tr><td>rattleup prebuilt (unofficial)</td><td>any x86-64 + AVX2</td><td>fits 7 GiB in our tests</td><td>download ≈ 925 MB archive</td></tr>
+</tbody>
+</table>
+<p>Also required for bootstrap: gcc, network access, <a href="https://bazel.build/install/bazelisk">Bazelisk</a> installed as <code>bazel</code>, rustup, Bash 4.4+ and GNU coreutils 8.31+. Check AVX2 before paying for a VM: <code>grep -m1 flags /proc/cpuinfo</code>. No AVX2, no Rattle — and no Windows or ARM at all.</p>
+
+<h2>Route A — full bootstrap (official, exact upstream commands)</h2>
+<pre><code>git clone https://github.com/anthropics/rattle
+cd rattle/rattle
+(cd ../antt &amp;&amp; rustup target add x86_64-unknown-linux-musl)
+./bootstrap.sh        # 4-6 hours on 12 cores, 32 GiB RAM; result: build/rattle
+echo hello | bazel run //tests/programs/cat   # prove + run a stdin-copying program</code></pre>
+<p>Cargo builds AnTT; AnTT runs a small reference compiler to compile the real compiler; the compiler then rebuilds itself four times, the last two O3 builds required to match byte for byte. Expect long silences — upstream warns a healthy run can be silent for an hour. Our own machine (4 cores / 7 GiB) cannot do this; these commands are copied from upstream <code>rattle/README.md</code> and marked as such in the guide.</p>
+
+<h2>Route B — AnTT only (the lighter on-ramp)</h2>
+<p>AnTT is where contracts, specs and proofs live, and it builds with ordinary Cargo — enough to learn most of the skill on a machine a quarter the size:</p>
+<pre><code>git clone https://github.com/anthropics/rattle
+cd rattle/antt
+cargo build --release -p antt -p antt-core</code></pre>
+<p>Then read <code>antt/docs/primer.md</code> and check small <code>.antt</code> projects with <code>antt check</code>. You cannot compile <code>.rt</code> programs this way. Background: <a href="chapters/05-antt-proof-assistant.html">chapter 05: the AnTT proof assistant</a>.</p>
+
+<h2>Route C — rattleup prebuilt toolchain (unofficial, what we use)</h2>
+<p class="warn"><strong>Unofficial:</strong> <a href="https://github.com/mikamika06/rattleup">rattleup</a> is one GitHub user's bootstrap of unmodified upstream source on a rented server, packaged as a pinned release archive. Verify the SHA-256 against the <code>.sha256</code> file and the hash in its README before running anything (a same-origin checksum catches a damaged download, not a replaced one), and remember the compiler binary itself is unverified.</p>
+<p>With the toolchain extracted, proving a crate is one command — this is exactly how all seven examples in this guide are compiled and proved, locally and in GitHub Actions CI:</p>
+<pre><code>rattle-run --proved --threads 2 examples/01-saturating-add
+rattle-run --proved --threads 2 examples/03-fa-digit
+rattle-run --proved --threads 2 examples/04-jalali-leap</code></pre>
+<p>Full provenance, checksums and per-example verdicts are logged in <a href="https://github.com/Beig-Rules/awesome-rattle/blob/main/research/compile-log.md">research/compile-log.md</a>. New to the language itself? Start with <a href="chapters/01-what-is-rattle.html">what Rattle is</a>, then <a href="chapters/04-contracts-and-proofs.html">contracts &amp; proofs</a>, and see <a href="rattle-vs-rust.html">Rattle vs Rust</a> for where it fits.</p>
+
+<h2>FAQ</h2>
+<h3>Can I download the Rattle compiler?</h3>
+<p>Anthropic publishes no release binaries. You either bootstrap from source (12 cores, 32 GiB RAM, 4–6 hours), build AnTT alone with Cargo (9 GiB, ~15 minutes), or use the unofficial rattleup prebuilt toolchain — verify its checksums and remember the binary itself is unverified.</p>
+<h3>What hardware does Rattle need?</h3>
+<p>x86-64 Linux with AVX2. Bootstrapping needs 32 GiB RAM and about 4–6 hours on 12 cores; using the compiler needs 16 GiB; AnTT alone needs 9 GiB. It does not run on Windows or ARM.</p>
+<h3>How do I run my first Rattle program?</h3>
+<p>After bootstrap, from <code>rattle/rattle</code> run <code>echo hello | bazel run //tests/programs/cat</code> — it proves and runs a stdin-copying program. With rattleup, <code>rattle-run --proved</code> on a crate directory compiles and proves it; our seven examples are proved exactly that way in CI.</p>
+
+<section lang="fa" dir="rtl">
+<h2>خلاصه فارسی: نصب و اجرای Rattle</h2>
+<p>Rattle باینری آماده‌ی رسمی ندارد و فقط روی لینوکس x86-64 با AVX2 اجرا می‌شود. سه راه دارید: بوت‌استرپ کامل از سورس (۳۲ گیگ رم، ۴ تا ۶ ساعت روی ۱۲ هسته)، ساخت فقط AnTT با Cargo (۹ گیگ رم، حدود ۱۵ دقیقه) برای یادگیری قرارداد و اثبات، یا تولچین غیررسمی rattleup که ما هر هفت مثال راهنما را با آن اثبات کرده‌ایم — با بررسی چک‌سام و این نکته که خود باینری کامپایلر اثبات‌شده نیست. آموزش کامل فارسی در <a href="fa.html">صفحه‌ی آموزش زبان برنامه‌نویسی Rattle</a>.</p>
+</section>
+</main>
+<footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
+</body>
+</html>

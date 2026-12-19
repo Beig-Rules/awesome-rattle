@@ -1,6 +1,8 @@
-# 07 — Ideal use cases (and anti-use-cases)
+# 07 — Ideal use cases for the Rattle programming language
 
 ← [06 — Verification chain & trust gaps](06-verification-chain-and-trust-gaps.md) · Next: [08 — Project ideas](08-project-ideas.md)
+
+*Where Rattle shines and where it does not: ranked use cases and honest anti-use-cases for Anthropic's verified language.*
 
 Rattle is a research preview, so "ideal use case" means: where does spending
 proof effort buy the most, *given* x86-64-Linux-only, no package registry, an

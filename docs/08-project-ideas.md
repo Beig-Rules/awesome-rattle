@@ -1,6 +1,8 @@
-# 08 — Project ideas
+# 08 — Rattle project ideas: 12 buildable verified-software projects
 
 ← [07 — Ideal use cases](07-ideal-use-cases.md) · Next: [09 — Complementary tools](09-complementary-tools.md)
+
+*Ranked project ideas to build with the Rattle programming language, each with a contract sketch.*
 
 Ranked buildable projects, smallest proof first. Each has a contract sketch.
 

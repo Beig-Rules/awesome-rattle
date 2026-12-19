@@ -1,0 +1,30 @@
+#![targets("x86_64-linux")]
+
+// Overflow-safe digit parsing: inputs are pinned to ASCII digits,
+// outputs are pinned to small ranges, so no arithmetic can overflow.
+#[total]
+pub fn parse_digit(c: u32) -> u32
+    requires { 48 ≤ c }
+    requires { c ≤ 57 }
+    ensures { result ≡ c - 48 }
+    ensures small { result ≤ 9 }
+{
+    c - 48
+}
+
+// Two-digit number: result is at most 99 by contract.
+#[total]
+pub fn parse_two(a: u32, b: u32) -> u32
+    requires { 48 ≤ a }
+    requires { a ≤ 57 }
+    requires { 48 ≤ b }
+    requires { b ≤ 57 }
+    ensures { result ≡ (a - 48) * 10 + (b - 48) }
+    ensures bounded { result ≤ 99 }
+{
+    parse_digit(a) * 10 + parse_digit(b)
+}
+
+fn main() -> u8 {
+    if parse_two(52, 50) == 42 { if parse_digit(57) == 9 { 7 } else { 1 } } else { 0 }
+}

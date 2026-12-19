@@ -1,0 +1,11 @@
+name: Example request
+description: Suggest a small contract-first Rattle example
+labels: ["enhancement", "example"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea and its contract
+      description: What function, what requires/ensures would make it interesting? Small and provable beats big and vague.
+    validations:
+      required: true

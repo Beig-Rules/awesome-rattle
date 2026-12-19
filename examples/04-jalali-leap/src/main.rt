@@ -1,0 +1,17 @@
+#![targets("x86_64-linux")]
+
+// Jalali (Persian calendar) leap year, 33-year cycle rule:
+// leap iff year % 33 is one of 1, 5, 9, 13, 17, 22, 26, 30.
+#[total]
+pub fn is_jalali_leap(year: u32) -> bool
+    ensures { result ≡ specs.is_leap year }
+{
+    match year % 33 {
+        1 | 5 | 9 | 13 | 17 | 22 | 26 | 30 => true,
+        _ => false,
+    }
+}
+
+fn main() -> u8 {
+    if is_jalali_leap(1403) { if is_jalali_leap(1404) { 1 } else { 7 } } else { 0 }
+}

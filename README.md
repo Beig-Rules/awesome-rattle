@@ -75,23 +75,25 @@ verifying it: the build fails unless every proof checks.
 
 ## Chapters
 
-| # | Chapter | What you get |
-|---|---|---|
-| 01 | [What is Rattle?](docs/01-what-is-rattle.md) | The three goals, the demos (verified zlib, ray tracer, compiler), repo map, Rattle vs Rust/Lean/Agda |
-| 02 | [Install & bootstrap](docs/02-install-and-bootstrap.md) | Hardware table, exact commands, cloud-VM sizing, cost-saving tips, the AnTT-only lighter path |
-| 03 | [Language tour](docs/03-language-tour.md) | Ownership, linear types, operators that need proofs, threads, SIMD, pinning/async, what's missing |
-| 04 | [Contracts & proofs](docs/04-contracts-and-proofs.md) | `requires`/`ensures`, invariants, models, goals, tactics, loop invariants, axioms |
-| 05 | [AnTT, the proof assistant](docs/05-antt-proof-assistant.md) | Cubical type theory, tactics, Mathlib translation, trusted base, learning path |
-| 06 | [Verification chain & trust gaps](docs/06-verification-chain-and-trust-gaps.md) | Source → MIR → verified backend → x86 model; every trusted link and known hole |
-| 07 | [Ideal use cases](docs/07-ideal-use-cases.md) | Ranked fits with reasoning — and honest anti-use-cases |
-| 08 | [Project ideas](docs/08-project-ideas.md) | Ranked buildable projects, each with a contract sketch |
-| 09 | [Complementary tools](docs/09-complementary-tools.md) | Bazel/Bazelisk, musl target, agent skills (Claude/Cursor), CI design, editor setup, proof debugging |
-| 10 | [FAQ & myths](docs/10-faq-and-myths.md) | "Is it production-ready?" "Does verified mean bug-free?" and other traps |
-| 11 | [Community & resources](docs/11-community-and-resources.md) | Only links verified to exist: upstream docs, demos, skills, related work |
-| 12 | [Glossary fa/en](docs/12-glossary-fa-en.md) | English ⇄ Persian glossary of every term used in this guide |
+| # | Chapter | What you get | Online |
+|---|---|---|---|
+| 01 | [What is Rattle?](docs/01-what-is-rattle.md) | The three goals, the demos (verified zlib, ray tracer, compiler), repo map, Rattle vs Rust/Lean/Agda | [read online](https://beig-rules.github.io/awesome-rattle/chapters/01-what-is-rattle.html) |
+| 02 | [Install & bootstrap](docs/02-install-and-bootstrap.md) | Hardware table, exact commands, cloud-VM sizing, cost-saving tips, the AnTT-only lighter path | [read online](https://beig-rules.github.io/awesome-rattle/chapters/02-install-and-bootstrap.html) |
+| 03 | [Language tour](docs/03-language-tour.md) | Ownership, linear types, operators that need proofs, threads, SIMD, pinning/async, what's missing | [read online](https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html) |
+| 04 | [Contracts & proofs](docs/04-contracts-and-proofs.md) | `requires`/`ensures`, invariants, models, goals, tactics, loop invariants, axioms | [read online](https://beig-rules.github.io/awesome-rattle/chapters/04-contracts-and-proofs.html) |
+| 05 | [AnTT, the proof assistant](docs/05-antt-proof-assistant.md) | Cubical type theory, tactics, Mathlib translation, trusted base, learning path | [read online](https://beig-rules.github.io/awesome-rattle/chapters/05-antt-proof-assistant.html) |
+| 06 | [Verification chain & trust gaps](docs/06-verification-chain-and-trust-gaps.md) | Source → MIR → verified backend → x86 model; every trusted link and known hole | [read online](https://beig-rules.github.io/awesome-rattle/chapters/06-verification-chain-and-trust-gaps.html) |
+| 07 | [Ideal use cases](docs/07-ideal-use-cases.md) | Ranked fits with reasoning — and honest anti-use-cases | [read online](https://beig-rules.github.io/awesome-rattle/chapters/07-ideal-use-cases.html) |
+| 08 | [Project ideas](docs/08-project-ideas.md) | Ranked buildable projects, each with a contract sketch | [read online](https://beig-rules.github.io/awesome-rattle/chapters/08-project-ideas.html) |
+| 09 | [Complementary tools](docs/09-complementary-tools.md) | Bazel/Bazelisk, musl target, agent skills (Claude/Cursor), CI design, editor setup, proof debugging | [read online](https://beig-rules.github.io/awesome-rattle/chapters/09-complementary-tools.html) |
+| 10 | [FAQ & myths](docs/10-faq-and-myths.md) | "Is it production-ready?" "Does verified mean bug-free?" and other traps | [read online](https://beig-rules.github.io/awesome-rattle/chapters/10-faq-and-myths.html) |
+| 11 | [Community & resources](docs/11-community-and-resources.md) | Only links verified to exist: upstream docs, demos, skills, related work | [read online](https://beig-rules.github.io/awesome-rattle/chapters/11-community-and-resources.html) |
+| 12 | [Glossary fa/en](docs/12-glossary-fa-en.md) | English ⇄ Persian glossary of every term used in this guide | [read online](https://beig-rules.github.io/awesome-rattle/chapters/12-glossary-fa-en.html) |
 
 Every chapter is English with a Persian summary (خلاصه فارسی) at the end, and
 cross-links its neighbours. Claims cite the upstream file they came from.
+
+**Read online:** [آموزش فارسی زبان برنامه‌نویسی Rattle](https://beig-rules.github.io/awesome-rattle/fa.html) · [Rattle vs Rust](https://beig-rules.github.io/awesome-rattle/rattle-vs-rust.html) · [How to install & run Rattle](https://beig-rules.github.io/awesome-rattle/install-rattle.html) · [full guide](https://beig-rules.github.io/awesome-rattle/)
 
 ## Examples
 

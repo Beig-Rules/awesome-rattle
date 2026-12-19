@@ -1,6 +1,8 @@
-# 01 — What is Rattle?
+# 01 — What is the Rattle programming language? (Anthropic, contracts & proofs)
 
 ← [README](../README.md) · Next: [02 — Install & bootstrap](02-install-and-bootstrap.md)
+
+*What is Rattle, who made it, and how does Anthropic's verified language differ from Rust, Lean and Agda?*
 
 Rattle is a Rust-like, dependently-typed programming language released by
 Anthropic on 17 December 2026 as a research preview

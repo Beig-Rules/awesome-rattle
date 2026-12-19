@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 — AnTT proof assistant: Rattle&#x27;s cubical type theory | Rattle Programming Language Guide — آموزش زبان رتل</title>
+<meta name="description" content="AnTT explained: the proof assistant behind the Rattle programming language, its tactics, trusted base and learning path. — Rattle programming language guide in English with Persian summary (آموزش زبان برنامه‌نویسی Rattle / رتل).">
+<meta name="keywords" content="Rattle programming language, Anthropic Rattle, AnTT, contracts, proofs, formal verification, زبان برنامه‌نویسی Rattle, آموزش رتل">
+<link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/chapters/05-antt-proof-assistant.html">
+<link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/chapters/05-antt-proof-assistant.html">
+<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/chapters/05-antt-proof-assistant.html">
+<link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/chapters/05-antt-proof-assistant.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="awesome-rattle">
+<meta property="og:title" content="05 — AnTT proof assistant: Rattle&#x27;s cubical type theory">
+<meta property="og:description" content="AnTT explained: the proof assistant behind the Rattle programming language, its tactics, trusted base and learning path.">
+<meta property="og:url" content="https://beig-rules.github.io/awesome-rattle/chapters/05-antt-proof-assistant.html">
+<meta property="og:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="05 — AnTT proof assistant: Rattle&#x27;s cubical type theory">
+<meta name="twitter:description" content="AnTT explained: the proof assistant behind the Rattle programming language, its tactics, trusted base and learning path.">
+<meta name="twitter:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "05 — AnTT proof assistant: Rattle's cubical type theory", "description": "AnTT explained: the proof assistant behind the Rattle programming language, its tactics, trusted base and learning path.", "url": "https://beig-rules.github.io/awesome-rattle/chapters/05-antt-proof-assistant.html", "inLanguage": ["en", "fa"], "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Beig-Rules", "url": "https://github.com/Beig-Rules"}, "isPartOf": {"@type": "WebSite", "name": "awesome-rattle", "url": "https://beig-rules.github.io/awesome-rattle/"}, "about": ["Rattle programming language", "Anthropic", "AnTT", "formal verification"]}</script>
+<style>
+body{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}
+main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
+a{color:#38e1ff} code{background:#0d1b36;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0a1730;padding:16px;border-radius:12px;overflow-x:auto} pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto} th,td{border:1px solid #22355e;padding:8px 10px;text-align:left}
+blockquote{border-inline-start:4px solid #f5b301;margin:16px 0;padding:4px 16px;background:#0a1730;border-radius:0 10px 10px 0}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}
+footer{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}
+[dir=rtl]{font-family:Tahoma,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../">awesome-rattle — Rattle guide A to Z</a> <a href="01-what-is-rattle.html">01</a> · <a href="02-install-and-bootstrap.html">02</a> · <a href="03-language-tour.html">03</a> · <a href="04-contracts-and-proofs.html">04</a> · <a href="05-antt-proof-assistant.html">05</a> · <a href="06-verification-chain-and-trust-gaps.html">06</a> · <a href="07-ideal-use-cases.html">07</a> · <a href="08-project-ideas.html">08</a> · <a href="09-complementary-tools.html">09</a> · <a href="10-faq-and-myths.html">10</a> · <a href="11-community-and-resources.html">11</a> · <a href="12-glossary-fa-en.html">12</a></nav>
+<main>
+<h1>05 — AnTT proof assistant: Rattle&#x27;s cubical type theory</h1>
+<p>← <a href="04-contracts-and-proofs.html">04 — Contracts &amp; proofs</a> · Next: <a href="06-verification-chain-and-trust-gaps.html">06 — Verification chain &amp; trust gaps</a></p>
+<p><em>AnTT explained: the proof assistant behind the Rattle programming language, its tactics, trusted base and learning path.</em></p>
+<p>AnTT (pronounced &quot;ant&quot;) is the dependent type theory and proof assistant in which Rattle contracts and proofs are written. You can learn it without the Rattle compiler — it builds with Cargo in ~15 minutes / 9 GiB (<a href="02-install-and-bootstrap.html">02</a>) — and for most people it is the right place to start. Source: upstream <code>antt/README.md</code> and <code>antt/docs/</code>.</p>
+<blockquote>AnTT is also a research preview: not maintained, not accepting contributions, with known holes in its checker (upstream <code>antt/docs/overview.md</code>). The fast kernel <code>antt check</code> trusts is unverified.</blockquote>
+<h2>What AnTT is</h2>
+<ul><li><strong>Theory:</strong> predicative Cartesian cubical type theory, most directly inspired by (Cubical) Agda and cooltt. Indexed and higher inductive types, univalence with computational content; classical axioms (excluded middle, choice) are opt-in per project.</li><li><strong>Designed for agent-authored code:</strong> implicit/instance solvers favour predictable algorithms over cleverness, at the cost of occasional extra annotations. Interactive editing via holes works, Agda-style.</li><li><strong>Tactics without mutable goal state:</strong> <code>rw</code>, <code>simp</code>, <code>grind</code>, <code>omega</code> (linear arithmetic) are checking/synthesis rules in a bidirectional type checker; they can depend on expected type and context, but unlike Lean there is no mutable goal state to mutate.</li><li><strong>Controlled unfolding:</strong> definitions are opaque by default (good for caching); <code>abbrev</code> / <code>unfolding</code> opts into transparency where tactics need to see inside — the mechanism behind <code>abbrev pub</code> specs in <a href="04-contracts-and-proofs.html">04</a>.</li><li><strong>Scale:</strong> parallel, declaration-level cached type checking. Cold-checking a translation of nearly all of Lean&#x27;s Mathlib (230,000+ theorems) takes ~6 minutes on 16 cores (preliminary). The translated Generalized Riemann Hypothesis proof is 1.4 GB of proof terms, checked by the same checker that verifies Rattle programs (and, upstream notes, not peer-reviewed).</li><li><strong>Small kernel:</strong> unlike (Cubical) Agda, AnTT has a minimal kernel that rechecks every term the elaborator produces.</li><li><strong>Embeddable:</strong> packaged as a Rust library; hosts can add modules, syntax or tactics as plugins. Hosts must build with <code>overflow-checks = true</code>, or wrapping arithmetic could yield proofs of <code>⊥</code>.</li></ul>
+<p>A taste — unordered finite collections of naturals as a higher inductive type (upstream <code>antt/README.md</code>):</p>
+<pre><code>from std.Nat use add_left_comm, zero, ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+
+infixr 5 ◌∷◌
+data Bag : Type 0 where
+  [] : Bag
+  ◌∷◌ : ℕ → Bag → Bag
+  swap : (x y : ℕ) (xs : Bag) → x ∷ y ∷ xs ≡ y ∷ x ∷ xs
+
+sum : Bag → ℕ
+sum [] = zero
+sum (x ∷ xs) = x + sum xs
+sum (swap x y xs i) = add_left_comm x y (sum xs) i</code></pre>
+<p>Note the surface conventions you&#x27;ll meet everywhere: <code>from M use a, b</code> imports (nothing is imported by default), operators are names like <code>◌+◌</code>, equality is <code>≡</code>, and definitions by pattern matching look like Agda.</p>
+<h2>Tactics you&#x27;ll actually use in Rattle proofs</h2>
+<p>From upstream <code>skills/rattle/SKILL.md</code> and the GUIDE:</p>
+<table><thead><tr><th>Tactic / tool</th><th>Job</th></tr></thead><tbody><tr><td><code>auto</code></td><td>The default-tactic ruleset core (<code>Rattle.core.specs.Lemmas.Auto</code>)</td></tr><tr><td><code>grind</code> / <code>grind_qf</code></td><td>Search from equalities + arithmetic; <code>grind_qf</code> is the quantifier-free flavour used in GUIDE proofs</td></tr><tr><td><code>omega</code></td><td>Linear arithmetic; also proves case splits like <code>(i &lt; k) ⊎ (k ≤ i)</code></td></tr><tr><td>`elim … [ inl way ↦ … \</td><td>inr way ↦ … ]`</td><td>Split on a branch fact (<code>known.if-x-y.branch</code>)</td></tr><tr><td><code>refl</code>, <code>ap</code>, <code>subst</code>, <code>sym</code>, <code>∙</code></td><td>Path/equality plumbing from <code>std.Path</code></td></tr><tr><td>Lemma rulesets (<code>with_elements</code>, <code>with_lists</code>, <code>with_powers</code>, <code>with_maps</code>, <code>lanes</code>, …)</td><td>Domain lemma bundles you add to <code>default_tactic</code> per goal family</td></tr></tbody></table>
+<p>Hard limits to internalize: tactics do <strong>no induction</strong> (prove the lemma by recursion, then add it to the ruleset); if <code>grind</code> hits its limit that says nothing about the goal — cut it into typed <code>let step : a ≡ b = grind_qf only (…)</code> steps; if <code>grind_qf</code>/<code>omega</code> prints counterexample values, read them — real values mean a bug or weak invariant, impossible ones mean a missing fact.</p>
+<h2>Trusted base (read this before trusting a green check)</h2>
+<p><code>antt check</code> trusts: the fast kernel, the serializer and code passing terms to it, any cache from previous runs, enabled native extensions, the third-party crates <code>libc</code>, <code>num-bigint</code>, <code>mimalloc</code>, and the Rust toolchain — plus the elaborator turning your source into the statement you <em>intended</em> (upstream <code>antt/README.md</code>).</p>
+<p>There is also a <strong>slow kernel</strong>, verified via Aeneas in the sense that the axiom-free definitions its rules accept, as translated to Lean, have a model (so no proof of false) — the proof doesn&#x27;t cover code around the rules and has not been published. For an important theorem, upstream&#x27;s recipe is a fresh-cache recheck with the slow kernel:</p>
+<pre><code>export ANTT_CACHE_DIR=$(mktemp -d)
+antt check src
+antt-core --show NAME $ANTT_CACHE_DIR   # e.g. std.Nat.add_comm</code></pre>
+<p><code>antt-core</code> rechecks the core terms and prints the elaborated type&#x27;s transitive closure so you can confirm it matches the intended statement. Native extensions/axioms must be passed explicitly (<code>--allow-native-ext</code>, <code>--allow-axioms</code>). This fresh-cache discipline also defends against the stale-cache hole catalogued in <a href="06-verification-chain-and-trust-gaps.html">06</a>.</p>
+<h2>Learning path</h2>
+<ol><li>Build AnTT alone (<a href="02-install-and-bootstrap.html">02, Path B</a>).</li><li>Read <code>antt/docs/primer.md</code> (with <code>primer-language</code>, <code>primer-goals</code>, <code>primer-tactics</code>, <code>primer-pitfalls</code>, <code>primer-cubes</code> alongside).</li><li>Write specs before proofs: model one small function mathematically (<code>abbrev pub</code>, recursion on lists) and prove two or three lemmas about it by induction + <code>grind</code>. Our <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">examples&#x27; <code>specs/</code></a> are minimal templates.</li><li>Then read <code>skills/antt/SKILL.md</code> — it is written for agents, but it is also the densest accurate summary of idiomatic AnTT.</li><li>Only then bootstrap Rattle and connect contracts to code (<a href="04-contracts-and-proofs.html">04</a>).</li></ol>
+<p>Editor support: <code>antt lsp</code> provides a language server; <code>antt/editors/</code> has grammars. See <a href="09-complementary-tools.md#editor-setup">09</a>.</p>
+<h2 lang="fa" dir="rtl">خلاصه فارسی</h2>
+<p lang="fa" dir="rtl">AnTT (خوانده می‌شود «اَنت») دستیار اثباتی است که قراردادها و اثبات‌های Rattle در آن نوشته می‌شوند: نظریه‌ی تایپ مکعبی دکارتی، شبیه Agda، با تایپ‌های استقرایی مرتبه‌ی بالا و تاکتیک‌هایی مثل <code>grind</code> و <code>omega</code> بدون وضعیت هدفِ قابل‌تغییر. مقیاسش جدی است (تقریباً کل Mathlib در حدود ۶ دقیقه روی ۱۶ هسته بررسی می‌شود) و کرنل کوچکی دارد که هر ترم را دوباره چک می‌کند؛ یک کرنل کندِ راستی‌آزمایی‌شده هم هست برای بازبینی نهایی با کش تازه. اما خودش راستی‌آزمایی نشده و حفره‌های شناخته‌شده دارد. مسیر یادگیری: اول AnTT تنها (۱۵ دقیقه بیلد)، پرایمر رسمی، نوشتن spec و لم‌های کوچک، بعد بوت‌استرپ Rattle.</p>
+<p><a href="04-contracts-and-proofs.html">← Previous chapter</a> <a href="06-verification-chain-and-trust-gaps.html">Next chapter →</a></p>
+</main>
+<footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
+</body>
+</html>

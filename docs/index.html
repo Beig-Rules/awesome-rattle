@@ -9,7 +9,7 @@
 <meta name="author" content="Beig-Rules">
 <link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/">
 <link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/">
-<link rel="alternate" hreflang="en" href="https://github.com/Beig-Rules/awesome-rattle">
+<link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/">
 <link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="awesome-rattle">
@@ -631,7 +631,7 @@ function renderChapters(){
     var title = lang === "fa" ? c[1] : c[2];
     var desc  = lang === "fa" ? c[3] : c[4];
     var go    = lang === "fa" ? "خواندن فصل" : "Read the chapter";
-    return '<a class="card" href="' + REPO + c[0] + '.md">' +
+    return '<a class="card" href="chapters/' + c[0] + '.html">' +
       '<span class="num" dir="ltr">' + n + '</span>' +
       '<h3>' + title + '</h3><p>' + desc + '</p>' +
       '<span class="go">' + go + arrowSVG + '</span></a>';
@@ -735,5 +735,6 @@ runBtn.addEventListener("click", function(){
 renderChapters();
 resetDemo();
 </script>
+<nav aria-label="Rattle guide chapters" style="max-width:900px;margin:0 auto;padding:24px"><h2>Rattle programming language guide — all chapters (آموزش زبان برنامه‌نویسی Rattle)</h2><ol><li><a href="chapters/01-what-is-rattle.html">What is the Rattle programming language?</a></li><li><a href="chapters/02-install-and-bootstrap.html">Install & bootstrap Rattle</a></li><li><a href="chapters/03-language-tour.html">Rattle language tour</a></li><li><a href="chapters/04-contracts-and-proofs.html">Rattle contracts & proofs</a></li><li><a href="chapters/05-antt-proof-assistant.html">AnTT proof assistant</a></li><li><a href="chapters/06-verification-chain-and-trust-gaps.html">Verification chain & trust gaps</a></li><li><a href="chapters/07-ideal-use-cases.html">Ideal Rattle use cases</a></li><li><a href="chapters/08-project-ideas.html">Rattle project ideas</a></li><li><a href="chapters/09-complementary-tools.html">Complementary tools</a></li><li><a href="chapters/10-faq-and-myths.html">Rattle FAQ & myths</a></li><li><a href="chapters/11-community-and-resources.html">Community & resources</a></li><li><a href="chapters/12-glossary-fa-en.html">Rattle glossary FA/EN</a></li></ol></nav>
 </body>
 </html>

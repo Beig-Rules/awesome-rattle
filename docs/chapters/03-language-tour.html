@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 — Rattle language tour: ownership, linear types &amp; proof goals | Rattle Programming Language Guide — آموزش زبان رتل</title>
+<meta name="description" content="A tour of the Rattle programming language for Rust programmers: ownership, linear types, threads, SIMD and what is missing. — Rattle programming language guide in English with Persian summary (آموزش زبان برنامه‌نویسی Rattle / رتل).">
+<meta name="keywords" content="Rattle programming language, Anthropic Rattle, AnTT, contracts, proofs, formal verification, زبان برنامه‌نویسی Rattle, آموزش رتل">
+<link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html">
+<link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html">
+<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html">
+<link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="awesome-rattle">
+<meta property="og:title" content="03 — Rattle language tour: ownership, linear types &amp; proof goals">
+<meta property="og:description" content="A tour of the Rattle programming language for Rust programmers: ownership, linear types, threads, SIMD and what is missing.">
+<meta property="og:url" content="https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html">
+<meta property="og:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="03 — Rattle language tour: ownership, linear types &amp; proof goals">
+<meta name="twitter:description" content="A tour of the Rattle programming language for Rust programmers: ownership, linear types, threads, SIMD and what is missing.">
+<meta name="twitter:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "03 — Rattle language tour: ownership, linear types & proof goals", "description": "A tour of the Rattle programming language for Rust programmers: ownership, linear types, threads, SIMD and what is missing.", "url": "https://beig-rules.github.io/awesome-rattle/chapters/03-language-tour.html", "inLanguage": ["en", "fa"], "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Beig-Rules", "url": "https://github.com/Beig-Rules"}, "isPartOf": {"@type": "WebSite", "name": "awesome-rattle", "url": "https://beig-rules.github.io/awesome-rattle/"}, "about": ["Rattle programming language", "Anthropic", "AnTT", "formal verification"]}</script>
+<style>
+body{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}
+main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
+a{color:#38e1ff} code{background:#0d1b36;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0a1730;padding:16px;border-radius:12px;overflow-x:auto} pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto} th,td{border:1px solid #22355e;padding:8px 10px;text-align:left}
+blockquote{border-inline-start:4px solid #f5b301;margin:16px 0;padding:4px 16px;background:#0a1730;border-radius:0 10px 10px 0}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}
+footer{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}
+[dir=rtl]{font-family:Tahoma,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../">awesome-rattle — Rattle guide A to Z</a> <a href="01-what-is-rattle.html">01</a> · <a href="02-install-and-bootstrap.html">02</a> · <a href="03-language-tour.html">03</a> · <a href="04-contracts-and-proofs.html">04</a> · <a href="05-antt-proof-assistant.html">05</a> · <a href="06-verification-chain-and-trust-gaps.html">06</a> · <a href="07-ideal-use-cases.html">07</a> · <a href="08-project-ideas.html">08</a> · <a href="09-complementary-tools.html">09</a> · <a href="10-faq-and-myths.html">10</a> · <a href="11-community-and-resources.html">11</a> · <a href="12-glossary-fa-en.html">12</a></nav>
+<main>
+<h1>03 — Rattle language tour: ownership, linear types &amp; proof goals</h1>
+<p>← <a href="02-install-and-bootstrap.html">02 — Install &amp; bootstrap</a> · Next: <a href="04-contracts-and-proofs.html">04 — Contracts &amp; proofs</a></p>
+<p><em>A tour of the Rattle programming language for Rust programmers: ownership, linear types, threads, SIMD and what is missing.</em></p>
+<p>Rattle should feel familiar if you know Rust: single owner per value, <code>&amp;</code> for many readers, <code>&amp;mut</code> for one writer, structs, enums, pattern matching, generics, traits, closures, <code>async</code> (upstream <code>rattle/docs/GUIDE.md</code>). This tour covers where it deliberately differs. Contracts get their own chapter (<a href="04-contracts-and-proofs.html">04</a>); here we look at the language itself.</p>
+<h2>Two dialects</h2>
+<ul><li><strong>Rust dialect</strong> — <code>#![dialect(Rust)]</code> or <code>.rs</code> files. Overflows and out-of-bounds indices panic, floats can be NaN, every declared type can be dropped. The compiler proves memory safety, often with zero contracts or manual proofs. It does <em>not</em> prove the program doesn&#x27;t panic, terminates, or prints the right answer.</li><li><strong>Plain Rattle</strong> — <code>.rt</code> files with contracts. Operators create proof obligations instead of runtime checks (below), types are linear by default, and <code>#[total]</code> functions must terminate and never panic.</li></ul>
+<p>The dialects can call each other, which makes the Rust dialect the migration on-ramp and plain Rattle the place you spend proof effort where it pays.</p>
+<h2>Crate layout</h2>
+<table><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody><tr><td><code>src/</code></td><td>Code + contracts (<code>.rt</code>); contract-free code may be <code>.rs</code></td></tr><tr><td><code>specs/</code></td><td>AnTT definitions contracts use</td></tr><tr><td><code>proofs/</code></td><td>AnTT proofs</td></tr><tr><td><code>lemmas/</code></td><td>Proofs other crates may import</td></tr><tr><td><code>BUILD.bazel</code></td><td>A <code>rattle_library</code> or <code>rattle_binary</code> rule</td></tr></tbody></table>
+<pre><code>load(&quot;@rattle//bazel:rules.bzl&quot;, &quot;rattle_binary&quot;)
+
+rattle_binary(
+    name = &quot;program&quot;,
+    deps = [&quot;@rattle//library/std&quot;],
+)</code></pre>
+<p>Root is <code>src/main.rt</code> or <code>src/lib.rt</code>; building verifies, including <code>#[test]</code> functions; <code>o3 = True</code> gives the optimized executable. Add <code>#![targets(&quot;x86_64-linux&quot;)]</code> at the top of <code>src/lib.rt</code> or every goal must also hold for a 32-bit <code>usize</code> (upstream <code>skills/rattle/SKILL.md</code>) — our <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">examples</a> all carry that line.</p>
+<h2>Operators need proofs</h2>
+<p>The single biggest mindset shift. Rattle does not check overflow or bounds at run time; each operator creates a proof obligation (upstream GUIDE):</p>
+<table><thead><tr><th>You write</th><th>You prove</th></tr></thead><tbody><tr><td><code>a + b</code>, <code>a - b</code>, <code>a * b</code>, <code>-a</code></td><td>No overflow</td></tr><tr><td><code>a / b</code>, <code>a % b</code></td><td><code>b ≠ 0</code> and quotient doesn&#x27;t overflow</td></tr><tr><td><code>a &lt;&lt; n</code>, <code>a &gt;&gt; n</code></td><td><code>n</code> non-negative and &lt; bit width</td></tr><tr><td><code>a[i]</code></td><td><code>i</code> in bounds</td></tr><tr><td><code>&amp;a[i..j]</code></td><td>Range in bounds; char boundaries for strings</td></tr><tr><td><code>n as u8</code></td><td>The number fits</td></tr><tr><td><code>f32</code>/<code>f64</code> arithmetic</td><td>Result isn&#x27;t NaN</td></tr></tbody></table>
+<p>Want wrapping? Say so: <code>wrapping_add</code>. Want NaNs? <code>std::num::MaybeNan&lt;f64&gt;</code>. The payoff is visible in upstream&#x27;s <code>Vec</code> accessor — no bounds check exists, because every caller proved the index in bounds:</p>
+<pre><code>#[total]
+pub fn at(&amp;self, index: usize) -&gt; &amp;T
+    requires { index &lt; length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &amp;*self.buffer.as_ptr().add(index) }
+}</code></pre>
+<p><code>unsafe</code> is verified along with everything else: a verified program without foreign code has no undefined behavior (upstream <code>rattle/README.md</code>). Raw pointers, though, need handwritten separation-logic proofs — much more work than safe code (upstream <code>rattle/docs/BY_HAND.md</code>). Prefer indices, <code>split_at_mut</code>, <code>Simd</code>, <code>std::slot</code>, or library collections.</p>
+<h2>Types are linear unless they implement <code>Drop</code></h2>
+<p>Three kinds of types, by what happens at scope exit:</p>
+<ul><li><strong>Linear (default):</strong> must be consumed exactly once; letting it go out of scope is an error. Consume by a pattern naming all fields.</li><li><strong><code>Drop</code>:</strong> affine, like most Rust types; may go out of scope, compiler drops it, optional destructor <code>fn drop(&amp;mut self)</code>.</li><li><strong><code>Copy</code>:</strong> may go out of scope and be duplicated by <code>memcpy</code>; no destructor.</li></ul>
+<p>Type parameters are linear by default too — generic code that drops a <code>T</code> needs <code>T: Drop</code>. For your own types, <code>#[derive(Drop)]</code> restores Rust&#x27;s usual behavior. Linearity does not rule out leaks (statics, <code>Rc</code> cycles).</p>
+<h2>Panics abort</h2>
+<p>No unwinding: a panic kills the process with <code>SIGILL</code>, no destructors run. Stack overflow silently kills with <code>SIGTRAP</code>. Most library panics print to stderr; <code>panic!</code>/<code>assert!</code> generally only do so in the Rust dialect. And a contract never rules out stack exhaustion — the backend&#x27;s theorem allows a stack overflow at any call, so a verified program must still be <em>run</em> to know it makes progress (upstream <code>rattle/docs/THREAT_MODEL.md</code>).</p>
+<h2>Generics, sizes, and other rules</h2>
+<ul><li><strong>Monomorphization is optional.</strong> The compiler may compile a generic function once and pass sizes/methods at run time (Swift-style), or specialize (Rust-style). Either way it is verified once for all types satisfying its bounds. Oversized/self-containing/deeply-nested types can abort at run time; default depth limit 128.</li><li><strong>Every type has a size.</strong> <code>str</code>, <code>[T]</code>, <code>dyn Trait</code> aren&#x27;t types; <code>&amp;[T]</code> and <code>Box&lt;dyn Trait&gt;</code> are two-word library structs.</li><li><strong>Trait laws are proved.</strong> A handwritten <code>PartialEq</code>/<code>Ord</code> must prove lawfulness (e.g. transitivity); specs in <code>specs/Impls.antt</code>, proofs in <code>proofs/Impls.antt</code>.</li><li><strong>Named impls.</strong> <code>impl Ord for Point as ByX</code> — a type can implement a trait several ways, from any crate.</li><li><strong>Closure contracts.</strong> Calling an <code>F: Fn(u8)</code> means proving its <code>requires</code>; <code>F: Unconditional</code> accepts only always-callable closures.</li><li><strong>Inline assembly.</strong> An <code>asm fn</code> contains machine code verified against its contract (the verified zlib&#x27;s AVX-512 is the showcase).</li><li><strong>Borrow checker</strong> tracks loans per path (Polonius-based): returning a borrow in one branch doesn&#x27;t block the others.</li></ul>
+<h2>Threads, pinning, async, SIMD</h2>
+<ul><li>Plain <code>Mutex</code> needs no proofs but may deadlock. <code>Mutex&lt;T, Leveled&gt;</code> gives locks numeric levels; you prove locks are taken high-to-low and every guard released. Deadlock-freedom is only proved for a <code>#[total]</code> <code>main</code> — which therefore does no IO. <code>lock()</code>/<code>join()</code> need no <code>unwrap()</code>.</li><li>Pinning is in the language: futures are polled through <code>&amp;pin mut</code>; <code>pin</code> fields of a pinned value are pinned. <code>async</code> blocks can carry the same clauses as <code>async fn</code>; async closures are more limited.</li><li><code>Simd&lt;T, N&gt;</code>: N a power of two up to 64. Its operators need <strong>no</strong> proofs — integer lanes wrap, float lanes may be NaN, integer division panics on zero. Contracts see a vector as the list of its lanes.</li></ul>
+<h2>What is missing (upstream&#x27;s own list)</h2>
+<ul><li>No <code>static mut</code>, <code>union</code>, <code>repr(packed)</code>, <code>repr(C)</code> on enums, <code>asm!</code>, <code>core::arch</code>, <code>include_bytes!</code>; no procedural macros, build scripts, or package manager.</li><li>Standard library: most usual types, rarer methods missing, <strong>cannot start a process</strong>; <code>os::linux</code> has some syscalls, no <code>mmap</code> or <code>io_uring</code>.</li><li>Most of the library is proven <em>safe</em> but lacks <em>functional</em> contracts — you can&#x27;t yet prove things depending on what some iterators yield.</li><li>FFI: a foreign function&#x27;s contract is taken as an axiom; no theorem covers the resulting executable. Programs called <em>by</em> foreign code need <code>proved = False</code>.</li><li>Proof generation is incomplete for some safe code; very large functions can exceed AnTT&#x27;s step limit.</li><li>Debug info: function names only, no line/unwind tables.</li></ul>
+<p>That list is the difference between &quot;verified systems language&quot; and &quot;your next production stack&quot;. Plan projects inside it — see <a href="07-ideal-use-cases.html">07</a> and <a href="08-project-ideas.html">08</a>.</p>
+<h2>Rust habits that fail</h2>
+<p>From upstream <code>skills/rattle/SKILL.md</code>, the greatest hits:</p>
+<ul><li>Structs/enums/type params/closures/<code>dyn</code> can&#x27;t go out of scope unless <code>Drop</code> or <code>Copy</code> — write <code>#[derive(Drop)]</code>, <code>T: Drop</code>, <code>impl Fn(u8) + Drop</code>, <code>Box&lt;dyn S + Drop&gt;</code>.</li><li>Iterator chains, <code>&amp;mut</code>-capturing closures, <code>dyn</code>, <code>Cell</code>, match guards are hard to prove about. Use <code>for</code> loops, generics, <code>&amp;mut</code>, plain arms.</li><li>An impl can&#x27;t add clauses; put them on the trait over a <code>ghost</code> member.</li><li><code>println!</code> needs <code>#[unconfined]</code>, and then <code>main</code> can promise nothing. Put the contract on a function it calls.</li></ul>
+<h2 lang="fa" dir="rtl">خلاصه فارسی</h2>
+<p lang="fa" dir="rtl">Rattle برای برنامه‌نویس Rust آشناست: مالکیت، <code>&amp;</code> و <code>&amp;mut</code>، ساختار، enum، جنریک و trait. تفاوت‌های کلیدی: عملگرها به‌جای چک زمان اجرا «هدف اثبات» می‌سازند (<code>a + b</code> یعنی باید ثابت کنی سرریز نمی‌شود؛ <code>a[i]</code> یعنی شاخص داخل بازه است)؛ تایپ‌ها به‌طور پیش‌فرض خطی‌اند (دقیقاً یک‌بار مصرف) مگر <code>Drop</code> یا <code>Copy</code> باشند؛ panic بدون unwinding پروسه را می‌کشد؛ <code>unsafe</code> هم راستی‌آزمایی می‌شود ولی اثبات دستی می‌خواهد. یک گویش Rust هم دارد برای شروع بدون قرارداد. چیزهای غایب مهم: ماکروی procedural، پکیج‌منیجر، اجرای پروسه‌ی دیگر، <code>mmap</code> و قرارداد تابعی برای بیشتر کتابخانه.</p>
+<p><a href="02-install-and-bootstrap.html">← Previous chapter</a> <a href="04-contracts-and-proofs.html">Next chapter →</a></p>
+</main>
+<footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
+</body>
+</html>

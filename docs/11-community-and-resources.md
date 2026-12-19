@@ -1,6 +1,8 @@
-# 11 — Community & resources
+# 11 — Rattle community & resources: docs, demos, awesome lists
 
 ← [10 — FAQ & myths](10-faq-and-myths.md) · Next: [12 — Glossary fa/en](12-glossary-fa-en.md)
+
+*Verified Rattle resources: upstream Anthropic docs, demos, agent skills, community lists and related formal-verification work.*
 
 Only links we verified exist (via the GitHub API against
 [anthropics/rattle](https://github.com/anthropics/rattle) on 19 Dec 2026, or

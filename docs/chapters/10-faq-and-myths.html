@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 — Rattle FAQ &amp; myths: production-ready? bug-free? | Rattle Programming Language Guide — آموزش زبان رتل</title>
+<meta name="description" content="Rattle programming language FAQ: is it production-ready, does verified mean bug-free, and other common traps. — Rattle programming language guide in English with Persian summary (آموزش زبان برنامه‌نویسی Rattle / رتل).">
+<meta name="keywords" content="Rattle programming language, Anthropic Rattle, AnTT, contracts, proofs, formal verification, زبان برنامه‌نویسی Rattle, آموزش رتل">
+<link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/chapters/10-faq-and-myths.html">
+<link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/chapters/10-faq-and-myths.html">
+<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/chapters/10-faq-and-myths.html">
+<link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/chapters/10-faq-and-myths.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="awesome-rattle">
+<meta property="og:title" content="10 — Rattle FAQ &amp; myths: production-ready? bug-free?">
+<meta property="og:description" content="Rattle programming language FAQ: is it production-ready, does verified mean bug-free, and other common traps.">
+<meta property="og:url" content="https://beig-rules.github.io/awesome-rattle/chapters/10-faq-and-myths.html">
+<meta property="og:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="10 — Rattle FAQ &amp; myths: production-ready? bug-free?">
+<meta name="twitter:description" content="Rattle programming language FAQ: is it production-ready, does verified mean bug-free, and other common traps.">
+<meta name="twitter:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "10 — Rattle FAQ & myths: production-ready? bug-free?", "description": "Rattle programming language FAQ: is it production-ready, does verified mean bug-free, and other common traps.", "url": "https://beig-rules.github.io/awesome-rattle/chapters/10-faq-and-myths.html", "inLanguage": ["en", "fa"], "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Beig-Rules", "url": "https://github.com/Beig-Rules"}, "isPartOf": {"@type": "WebSite", "name": "awesome-rattle", "url": "https://beig-rules.github.io/awesome-rattle/"}, "about": ["Rattle programming language", "Anthropic", "AnTT", "formal verification"]}</script>
+<style>
+body{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}
+main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
+a{color:#38e1ff} code{background:#0d1b36;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0a1730;padding:16px;border-radius:12px;overflow-x:auto} pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto} th,td{border:1px solid #22355e;padding:8px 10px;text-align:left}
+blockquote{border-inline-start:4px solid #f5b301;margin:16px 0;padding:4px 16px;background:#0a1730;border-radius:0 10px 10px 0}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}
+footer{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}
+[dir=rtl]{font-family:Tahoma,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../">awesome-rattle — Rattle guide A to Z</a> <a href="01-what-is-rattle.html">01</a> · <a href="02-install-and-bootstrap.html">02</a> · <a href="03-language-tour.html">03</a> · <a href="04-contracts-and-proofs.html">04</a> · <a href="05-antt-proof-assistant.html">05</a> · <a href="06-verification-chain-and-trust-gaps.html">06</a> · <a href="07-ideal-use-cases.html">07</a> · <a href="08-project-ideas.html">08</a> · <a href="09-complementary-tools.html">09</a> · <a href="10-faq-and-myths.html">10</a> · <a href="11-community-and-resources.html">11</a> · <a href="12-glossary-fa-en.html">12</a></nav>
+<main>
+<h1>10 — Rattle FAQ &amp; myths: production-ready? bug-free?</h1>
+<p>← <a href="09-complementary-tools.html">09 — Complementary tools</a> · Next: <a href="11-community-and-resources.html">11 — Community &amp; resources</a></p>
+<p><em>Rattle programming language FAQ: is it production-ready, does verified mean bug-free, and other common traps.</em></p>
+<p>Short answers first, then the nuance. Sources: upstream <code>README.md</code>, <code>rattle/README.md</code>, <code>rattle/docs/GUIDE.md</code>, <code>rattle/docs/THREAT_MODEL.md</code>.</p>
+<h2>&quot;Is Rattle production-ready?&quot;</h2>
+<p>No. Research preview, not maintained, not accepting contributions, not security audited, known holes, x86-64 Linux only, no binaries. Upstream says do not use it for production or for verifying untrusted code. Anyone telling you otherwise is selling something.</p>
+<h2>&quot;Verified means bug-free, right?&quot;</h2>
+<p>Verified means: the executable provably meets <code>main</code>&#x27;s contract, with no undefined behavior, <em>assuming</em> the trusted base (AnTT, frontend lowering, MIR semantics, x86/Linux model, driver, Bazel/caches) is correct. It does not mean your contract captured your intent, that the program won&#x27;t run out of stack/heap, that it&#x27;s fast, or that it doesn&#x27;t leak through timing. A weak contract, perfectly proved, is a perfectly proved weak guarantee. See <a href="06-verification-chain-and-trust-gaps.html">06</a>.</p>
+<h2>Myth: &quot;Anthropic shipped a Rust replacement.&quot;</h2>
+<p>Rattle is Rust-<em>like</em> — syntax, type system, MIR and stdlib follow Rust, the borrow checker follows Polonius — but it is a research artifact about verification at scale, explicitly unmaintained. There is no migration path, package registry, or ecosystem story. The interesting claim is narrower and stronger: contracts + verified backend + agent-authored proofs can coexist with O3-class performance (zlib/ray-tracer demos, preliminary benchmarks).</p>
+<h2>&quot;Why does building take 4–6 hours and 32 GiB?&quot;</h2>
+<p>Because there is no prebuilt compiler to trust: AnTT (built by Cargo) runs a reference compiler written in AnTT, which compiles the real compiler, which rebuilds itself four times with byte-identical final builds. You are paying for a from-source bootstrap of a self-hosted verified toolchain. The AnTT-only path (~15 min, 9 GiB) is the cheap on-ramp (<a href="02-install-and-bootstrap.html">02</a>).</p>
+<h2>&quot;Can I just download a binary / use it on my Mac / ARM?&quot;</h2>
+<p>No binaries are published; x86-64 Linux with AVX2 only; the machine model assumes x86-64-v3. macOS/Windows/ARM are not targets. (AnTT alone is only extensively tested on x86-64 Linux too.)</p>
+<h2>&quot;Does <code>unsafe</code> break the guarantee?&quot;</h2>
+<p>Not by itself: <code>unsafe</code> blocks are verified with everything else, and a verified program without foreign code has no undefined behavior. The catch is effort — raw pointers need handwritten separation-logic proofs. Foreign code (FFI) is the real break: its contract becomes an axiom, one false axiom voids everything, and the theorem stops at MIR.</p>
+<h2>&quot;What about panics, overflow, out-of-bounds?&quot;</h2>
+<p>In plain Rattle those aren&#x27;t runtime events; they&#x27;re proof obligations. <code>a + b</code> requires proving no overflow, <code>a[i]</code> proving <code>i</code> in bounds, float ops proving non-NaN. <code>#[total]</code> adds termination + never-panics. Panics that do exist abort the process (<code>SIGILL</code>, no unwinding). In the Rust dialect, overflow/bounds panic as in Rust, and only memory safety is proved.</p>
+<h2>Myth: &quot;The AI writes the proof, so I don&#x27;t need to understand it.&quot;</h2>
+<p>The design goal is that you trust a program <em>without reading its proofs</em> — but you must still review its <strong>contracts and specs</strong>, including imported <code>lemmas/</code>. Misleading contracts (<code>Some LIMIT</code> binding a variable) prove less than they appear to. Agent skills make generation fluent; they don&#x27;t transfer the specification responsibility. See <a href="09-complementary-tools.md#agent-skills-claude-cursor-any-agent-skills-tool">09</a>.</p>
+<h2>&quot;Is AnTT just Lean/Agda with a new name?&quot;</h2>
+<p>No: Cartesian cubical type theory (Agda/cooltt lineage), higher inductive types, univalence with computational content, tactics as bidirectional checking rules with no mutable goal state, controlled unfolding, a small rechecking kernel, and declaration-level parallel caching that checks a Mathlib translation in minutes. It also has known checker holes and an unverified fast kernel — the slow-kernel recheck is the mitigation (<a href="05-antt-proof-assistant.html">05</a>).</p>
+<h2>&quot;Can I prove my existing Rust crate?&quot;</h2>
+<p>Partially, via the Rust dialect: <code>.rs</code>/dialect code gets memory-safety proofs often without contracts. Functional correctness requires rewriting the core as plain Rattle with specs, inside Bazel, without proc macros/build scripts/registry dependencies, targeting x86-64 Linux. Incremental adoption into real crate graphs is listed by upstream as an open question.</p>
+<h2>&quot;What can&#x27;t be proved (yet)?&quot;</h2>
+<p>Liveness, constant-time/side-channel properties, stack/heap-overflow freedom (no mechanism to rule them out; resource bounds in contracts are an open question), FFI composition, distributed-system theorems (single userspace process today), and functional properties depending on library parts that lack contracts (e.g. some iterators).</p>
+<h2>&quot;Should I learn it?&quot;</h2>
+<p>If you work on parsers/codecs/money/calendar cores, formal methods, or agent-generated code with checkable intent — yes, starting with AnTT and the <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">examples</a>. If you need to ship a product this quarter — no; use Rust and tests, and revisit if upstream ever maintains it. Our ranked take: <a href="07-ideal-use-cases.html">07</a>.</p>
+<h2 lang="fa" dir="rtl">خلاصه فارسی</h2>
+<p lang="fa" dir="rtl">پاسخ کوتاه‌ها: نه، آماده‌ی تولید نیست و نگهداری نمی‌شود؛ «راستی‌آزمایی‌شده» یعنی اثبات نسبت به قرارداد و پایه‌ی اعتماد، نه بی‌نقص بودن؛ جایگزین Rust نیست، یک آرتیفکت پژوهشی است؛ بوت‌استرپ ۴ تا ۶ ساعته بهای ساختن از سورس بدون باینری آماده است؛ فقط لینوکس x86-64؛ <code>unsafe</code> تضمین را نمی‌شکند ولی FFI می‌شکند؛ سرریز و خارج‌ازبازه هدف اثبات‌اند نه رویداد زمان اجرا؛ ایجنت اثبات را می‌نویسد ولی مسئولیت قرارداد با توست؛ و ثابت‌زمانی/کانال جانبی هنوز قابل اثبات نیست.</p>
+<p><a href="09-complementary-tools.html">← Previous chapter</a> <a href="11-community-and-resources.html">Next chapter →</a></p>
+</main>
+<footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
+</body>
+</html>

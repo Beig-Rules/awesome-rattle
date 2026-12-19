@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 — Rattle contracts &amp; proofs: requires, ensures, invariants | Rattle Programming Language Guide — آموزش زبان رتل</title>
+<meta name="description" content="How Rattle contracts work: requires/ensures, proof obligations, loop invariants, models and tactics in AnTT. — Rattle programming language guide in English with Persian summary (آموزش زبان برنامه‌نویسی Rattle / رتل).">
+<meta name="keywords" content="Rattle programming language, Anthropic Rattle, AnTT, contracts, proofs, formal verification, زبان برنامه‌نویسی Rattle, آموزش رتل">
+<link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/chapters/04-contracts-and-proofs.html">
+<link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/chapters/04-contracts-and-proofs.html">
+<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/chapters/04-contracts-and-proofs.html">
+<link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/chapters/04-contracts-and-proofs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="awesome-rattle">
+<meta property="og:title" content="04 — Rattle contracts &amp; proofs: requires, ensures, invariants">
+<meta property="og:description" content="How Rattle contracts work: requires/ensures, proof obligations, loop invariants, models and tactics in AnTT.">
+<meta property="og:url" content="https://beig-rules.github.io/awesome-rattle/chapters/04-contracts-and-proofs.html">
+<meta property="og:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="04 — Rattle contracts &amp; proofs: requires, ensures, invariants">
+<meta name="twitter:description" content="How Rattle contracts work: requires/ensures, proof obligations, loop invariants, models and tactics in AnTT.">
+<meta name="twitter:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "04 — Rattle contracts & proofs: requires, ensures, invariants", "description": "How Rattle contracts work: requires/ensures, proof obligations, loop invariants, models and tactics in AnTT.", "url": "https://beig-rules.github.io/awesome-rattle/chapters/04-contracts-and-proofs.html", "inLanguage": ["en", "fa"], "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Beig-Rules", "url": "https://github.com/Beig-Rules"}, "isPartOf": {"@type": "WebSite", "name": "awesome-rattle", "url": "https://beig-rules.github.io/awesome-rattle/"}, "about": ["Rattle programming language", "Anthropic", "AnTT", "formal verification"]}</script>
+<style>
+body{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}
+main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
+a{color:#38e1ff} code{background:#0d1b36;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0a1730;padding:16px;border-radius:12px;overflow-x:auto} pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto} th,td{border:1px solid #22355e;padding:8px 10px;text-align:left}
+blockquote{border-inline-start:4px solid #f5b301;margin:16px 0;padding:4px 16px;background:#0a1730;border-radius:0 10px 10px 0}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}
+footer{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}
+[dir=rtl]{font-family:Tahoma,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../">awesome-rattle — Rattle guide A to Z</a> <a href="01-what-is-rattle.html">01</a> · <a href="02-install-and-bootstrap.html">02</a> · <a href="03-language-tour.html">03</a> · <a href="04-contracts-and-proofs.html">04</a> · <a href="05-antt-proof-assistant.html">05</a> · <a href="06-verification-chain-and-trust-gaps.html">06</a> · <a href="07-ideal-use-cases.html">07</a> · <a href="08-project-ideas.html">08</a> · <a href="09-complementary-tools.html">09</a> · <a href="10-faq-and-myths.html">10</a> · <a href="11-community-and-resources.html">11</a> · <a href="12-glossary-fa-en.html">12</a></nav>
+<main>
+<h1>04 — Rattle contracts &amp; proofs: requires, ensures, invariants</h1>
+<p>← <a href="03-language-tour.html">03 — Language tour</a> · Next: <a href="05-antt-proof-assistant.html">05 — AnTT</a></p>
+<p><em>How Rattle contracts work: requires/ensures, proof obligations, loop invariants, models and tactics in AnTT.</em></p>
+<p>A contract states what a function assumes and what it guarantees. This chapter is the working core of Rattle: clause syntax, how clauses see values, specs, invariants, goals, and the loop you actually live in while proving. Sources: upstream <code>rattle/docs/GUIDE.md</code>, <code>rattle/docs/REFERENCE.md</code>, <code>skills/rattle/SKILL.md</code>.</p>
+<h2>The clause table</h2>
+<pre><code>#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}</code></pre>
+<table><thead><tr><th>Syntax</th><th>Meaning</th></tr></thead><tbody><tr><td><em>(no contract)</em></td><td>No undefined behavior, no IO except through arguments/statics; may panic or never return</td></tr><tr><td><code>requires { P }</code></td><td>Each verified caller must prove <code>P</code>. Nothing checks it at run time</td></tr><tr><td><code>ensures { Q }</code></td><td><code>Q</code> holds if the function returns</td></tr><tr><td><code>ensures name { Q }</code></td><td>Named clause — goals and callers can refer to it by name</td></tr><tr><td><code>#[never_panics]</code></td><td>Doesn&#x27;t panic</td></tr><tr><td><code>#[total]</code></td><td>Doesn&#x27;t panic and terminates (if no thread is starved); total code does no IO</td></tr><tr><td><code>#[unconfined]</code></td><td>May exit and do any IO (<code>println!</code> lives here)</td></tr><tr><td><code>#![total]</code> / <code>#![never_panics]</code></td><td>Crate-wide default; <code>#[partial]</code> opts one function out</td></tr></tbody></table>
+<p>A <code>main</code> that prints must be <code>#[unconfined]</code>, so it can&#x27;t be total or carry an <code>ensures</code> — put the contract on a function it calls. Contracts can also describe IO, locks and cancellation (upstream <code>tests/programs/cat</code>, <code>counter</code>, <code>cancel</code>).</p>
+<h2>How clauses see values</h2>
+<p>Clause text is an AnTT proposition; it never runs. AnTT applies functions without parentheses — <code>specs.larger x y</code> is <code>specs::larger(x, y)</code>. In scope: parameters by name, <code>result</code> in <code>ensures</code>, <code>specs</code> (your <code>specs/</code> library), <code>types</code> (compiler-generated definitions for your types/constants), a prelude, and whatever <code>ghost { from .. use .. };</code> imports.</p>
+<p>Clauses work with <strong>mathematical values</strong>:</p>
+<table><thead><tr><th>Code</th><th>In a clause / spec</th></tr></thead><tbody><tr><td><code>u8</code>…<code>u64</code>, <code>usize</code></td><td><code>ℕ</code> (natural; <code>-</code> stops at 0)</td></tr><tr><td><code>i32</code> etc.</td><td><code>ℤ</code>, with its own operators: <code>x &lt;ℤ pos 100</code></td></tr><tr><td><code>bool</code></td><td><code>Bool</code> — not a proposition: write <code>b ≡ true</code></td></tr><tr><td><code>Vec&lt;T&gt;</code>, <code>[T; N]</code>, <code>&amp;[T]</code></td><td><code>List T</code>; <code>xs[i]</code> surfaces as <code>get_elem? xs i ≡ Some v</code></td></tr><tr><td><code>f64</code></td><td><code>Float</code> (the default tactic doesn&#x27;t know it)</td></tr><tr><td><code>&amp;str</code>, <code>String</code>, <code>char</code></td><td>List of bytes, and <code>ℕ</code></td></tr><tr><td><code>x: &amp;T</code></td><td><code>x.now</code></td></tr><tr><td><code>x: &amp;mut T</code></td><td><code>x.old</code> (before) and <code>x.new</code> (when the borrow ends)</td></tr><tr><td><code>Box&lt;T&gt;</code></td><td>Just <code>T</code></td></tr><tr><td>enum variant / constant <code>K</code></td><td><code>types.Variant</code>, <code>types.K</code></td></tr></tbody></table>
+<p>Logic notation: <code>≡</code> equality, <code>≢</code> inequality, <code>×</code> and, <code>⊎</code> or, <code>→</code> implies. So a push contract reads:</p>
+<pre><code>pub fn push(&amp;mut self, value: T)
+    ensures { self.new ≡ self.old ++ [ value ] }</code></pre>
+<p>⚠️ <strong>Misleading-contract trap</strong> (upstream threat model): a name in a clause pattern <em>binds a variable</em>. <code>Some LIMIT</code> matches any <code>Some</code>; write <code>result ≡ Some types.LIMIT</code>. Contracts can say less than they appear to, with no warning — review them like code, because the proof only proves what you actually wrote.</p>
+<h2>Specs: the vocabulary</h2>
+<p>Clauses can&#x27;t call Rattle functions, so <code>specs/Lib.antt</code> defines the mathematical vocabulary. Upstream&#x27;s <code>larger</code>:</p>
+<pre><code>from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use cond
+
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x</code></pre>
+<p>Rules that matter (upstream skill): write <code>abbrev pub</code> (also for recursive definitions) so clauses can name it and tactics can see inside; a predicate&#x27;s type ends in <code>Type 0</code>; an AnTT file imports nothing by itself — not even <code>ℕ</code> or <code>≡</code> — and missing imports are the most common error. The skill ships a paste-this import block; our <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">examples</a> carry it verbatim. Design specs to recurse on lists (<code>below limit (x ∷ rest) = …</code>) — <code>for</code> loops over slices then prove almost mechanically.</p>
+<h2>Invariants and models (contracts on types)</h2>
+<ul><li><strong>Invariant:</strong> a <code>ghost</code> field — proof-only — that verified code keeps true for every value of the type. Constructors/modifiers must prove it; holders may assume it.</li><li><strong>Model:</strong> <code>impl Model</code> declares the mathematical value contracts see (<code>ghost Value = { ℕ }</code>) and how to compute it, so <code>ensures { result ≡ 0 }</code> can talk about a struct directly.</li></ul>
+<pre><code>#[derive(Drop)]
+pub struct Even {
+    n: u8,
+    ghost even: { n % 2 ≡ 0 },
+}</code></pre>
+<p>Traits can have ghost members too; clauses go on the trait, never on an impl.</p>
+<h2>Goals: what the compiler leaves you</h2>
+<p>For most safe code the compiler discharges memory reasoning itself and leaves a list of <strong>goals</strong> — facts you must prove. The build prints each open goal with what is known at that point. Mechanically, the compiler generates a record type <code>needs.&lt;fn&gt;-needs</code> with one field per goal; a proof is a value of that record — proving a function is like filling in a struct (upstream GUIDE, <code>max</code> proof). You may write <code>?</code> for unfinished parts and the build prints what it needs there.</p>
+<p>Three ways goals get closed, in order of preference:</p>
+<ol><li><strong>Default tactic.</strong> One line in <code>proofs/Lib.antt</code>: <code>pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic</code>, or a ruleset with your lemmas: <code>pub ruleset default_tactic = (auto, append-nil, append_assoc)</code>. Tactics (<code>grind</code>, <code>grind_qf</code>, <code>omega</code>, …) search using equalities and arithmetic. They do <strong>no induction</strong> — prove the inductive fact as a lemma and add it to the ruleset.</li><li><strong><code>prove!</code> in the body.</strong> State a fact many goals need, once: <code>prove! { left + right &lt; 256 };</code> — later goals use it as <code>known.prove</code>. Never runs, not part of the contract.</li><li><strong>Answer one goal by hand</strong> in <code>proofs/Lib.antt</code>, copying names exactly as printed (<code>known.requires</code>, <code>known.loop-i.invariant</code>, …). Never guess a name; a wrong field name lists them all.</li></ol>
+<p><strong>Loop invariants</strong> live in <code>proofs/Invariants.antt</code>: a fact true every iteration, plus a <strong>measure</strong> (a decreasing number) for <code>while</code>/<code>loop</code> in total code. A loop keeps <em>only</em> what its invariant says — include bounds, unchanged lengths, and struct invariants, or the exit goals will be unprovable because they are, from the facts available, false. Our <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">binary-search example</a> shows the shape and honestly marks its invariant sketch <code>TODO-verify</code>.</p>
+<h2>The proving loop (upstream skill, condensed)</h2>
+<ol><li>Write spec, code, contracts; put the default-tactic line in <code>proofs/Lib.antt</code>.</li><li><code>bazel run //PACKAGE:NAME.dev</code> (add <code>-- --only PREFIX</code>); small crates check in seconds — run after each edit.</li><li>Read open goals + known facts; filter long output with <code>grep -E &#x27;^error|^    goal&#x27;</code>.</li><li>Give every loop its invariant first; then see what the tactic leaves.</li><li>For each remaining goal ask: <em>is it true from the printed facts?</em> If not, strengthen an invariant or a callee&#x27;s <code>ensures</code> (callers never see bodies). If yes, add a lemma to the ruleset or answer that one goal.</li><li>Done means <code>bazel build</code> exits 0. <code>.dev</code> gives no verdict.</li></ol>
+<p>Expect twenty runs or more; open goals are normal. And the discipline rule, verbatim in spirit: <strong>never</strong> get a pass by weakening a contract, strengthening a <code>requires</code>, or adding <code>proved = False</code> / <code>unproved</code> / axioms unless that was the explicit ask. If a claim can&#x27;t be proved, say which goal is open and why.</p>
+<h2>Axioms</h2>
+<p>Proofs can&#x27;t use axioms by default. Classical mathematics is opt-in per crate in <code>BUILD.bazel</code> (<code>axioms = [&quot;Prim.Axiom.lem&quot;, &quot;Prim.Axiom.ac&quot;]</code> for excluded middle and choice); dependents must list the same axioms, and verifying a program prints each axiom&#x27;s name and type. A crate can&#x27;t declare its own axioms. Foreign functions are the sharp edge: each FFI contract becomes an axiom, one false axiom voids every guarantee including memory safety, and <code>NAME.verdict.axioms</code> is where you audit them. See <a href="06-verification-chain-and-trust-gaps.html">06</a>.</p>
+<h2>Worked micro-example</h2>
+<p>Our <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">saturating-add example</a> is the <code>max</code> pattern with teeth: <code>ensures { result ≡ specs.sat_add x y }</code> where <code>sat_add</code> is <code>min(x + y, 4294967295)</code> in the spec, so overflow saturates by proof, not by hope — and the <code>x + y</code> in the body still generates its own no-overflow goal, discharged by the branch condition. Status: written from upstream patterns and <strong>compiled + proved 2026-12-19</strong> via the unofficial rattleup toolchain (see <a href="https://github.com/Beig-Rules/awesome-rattle/blob/main/docs/../research/compile-log.md">compile log</a>).</p>
+<h2 lang="fa" dir="rtl">خلاصه فارسی</h2>
+<p lang="fa" dir="rtl">قرارداد یعنی تابع چه فرض می‌کند (<code>requires</code>، فراخواننده باید اثباتش کند و هیچ چک زمان اجرایی نیست) و چه تضمین می‌کند (<code>ensures</code>)؛ <code>#[total]</code> یعنی نه panic نه حلقه‌ی بی‌نهایت. متن قرارداد گزاره‌ی AnTT است و با مقدارهای ریاضی کار می‌کند: <code>u32</code> می‌شود <code>ℕ</code>، برش می‌شود لیست، <code>&amp;mut</code> با <code>old</code>/<code>new</code>. واژگان قرارداد در <code>specs/</code> تعریف می‌شود. کامپایلر بیشتر استدلال حافظه را خودش انجام می‌دهد و «هدف»ها را برای تو می‌گذارد: اول تاکتیک پیش‌فرض (<code>auto</code>/<code>grind</code>)، بعد <code>prove!</code>، بعد اثبات دستی تک‌هدف. حلقه‌ها invariant و measure می‌خواهند. قانون طلایی: برای سبز شدن بیلد هرگز قرارداد را ضعیف نکن.</p>
+<p><a href="03-language-tour.html">← Previous chapter</a> <a href="05-antt-proof-assistant.html">Next chapter →</a></p>
+</main>
+<footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
+</body>
+</html>

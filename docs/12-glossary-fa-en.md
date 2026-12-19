@@ -1,6 +1,8 @@
-# 12 — Glossary fa/en — واژه‌نامه
+# 12 — Rattle glossary fa/en — واژه‌نامه زبان برنامه‌نویسی رتل
 
 ← [11 — Community & resources](11-community-and-resources.md) · [README](../README.md)
+
+*English ⇄ Persian glossary for the Rattle programming language: contracts, proofs, AnTT and verification terms.*
 
 Every term this guide uses, English ⇄ Persian, with a one-line definition.
 Persian renderings favour clarity over literalism; where the English term is

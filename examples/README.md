@@ -8,14 +8,14 @@ Persian/English explanations; improvements should land in both places.
 
 > [!WARNING]
 > **Honest status.** Rattle is a research preview (not maintained, not
-> security audited, x86-64 Linux only, no binaries; bootstrap = 4–6 hours on
-> 12 cores with 32 GiB RAM). Our machine (4 cores / 7 GiB) cannot bootstrap
-> it, so **these examples were not compiled or proved by us**. Syntax follows
-> upstream's guide (`rattle/docs/GUIDE.md`) and agent skill
-> (`skills/rattle/SKILL.md`) at the 17 Dec 2026 release, each example's
-> README traces its pattern to the upstream source, and open spots are
-> marked `TODO-verify`. Building these on a suitable machine and reporting
-> the open goals is the most valuable contribution to this repo.
+> security audited, x86-64 Linux only; upstream bootstrap = 4–6 hours on
+> 12 cores with 32 GiB RAM). On 2026-12-19 **all four examples were compiled
+> and proved** on our 4-core/7 GiB VM with the unofficial
+> [rattleup](https://github.com/mikamika06/rattleup) prebuilt toolchain
+> (upstream commit `3237c1496bb7`; archive + compiler checksums verified
+> against the rattleup README; the compiler binary itself is unverified and
+> its recorded library proofs are taken on trust). Full log:
+> [../research/compile-log.md](../research/compile-log.md).
 
 ## Index
 
@@ -33,7 +33,7 @@ Each example is a crate in upstream's layout:
 ```
 01-saturating-add/
   BUILD.bazel      # rattle_library rule
-  src/lib.rt       # code + contracts
+  src/main.rt      # contract functions + test main (exits 7)
   specs/Lib.antt   # mathematical vocabulary (spec functions)
   proofs/Lib.antt  # default tactic + goal answers
   proofs/Invariants.antt   # loop invariants (example 02)
@@ -45,23 +45,23 @@ Each example is a crate in upstream's layout:
 to this repo (`../../rattle/rattle` from here — adjust if your clone lives
 elsewhere).
 
-## Building (on a suitable machine)
+## Building & proving
 
-Bootstrap Rattle first — see [02 — Install & bootstrap](../docs/02-install-and-bootstrap.md)
-for hardware, exact upstream commands, and cloud-VM sizing. Then, from this
-`examples/` folder:
+With the unofficial [rattleup](https://github.com/mikamika06/rattleup)
+toolchain installed (`~/.rattle/bin` on PATH), from the repo root:
 
 ```sh
-bazel build //01-saturating-add:saturating_add        # building also verifies
-bazel run //02-binary-search:binary_search.dev        # incremental checking
+rattle-run --proved examples/01-saturating-add
+rattle-run --proved --name binary_search examples/02-binary-search
+rattle-run --proved examples/03-fa-digit
+rattle-run --proved examples/04-jalali-leap
+# each exits 7: proved, test in main passed
 ```
 
-Expect open goals on first build, especially in example 02, whose loop
-invariant is a marked sketch: closing the `miss` clause needs the
-sortedness facts spelled out in `proofs/Invariants.antt`. That is normal
-Rattle workflow ([04 — Contracts & proofs](../docs/04-contracts-and-proofs.md)),
-not a sign the examples are broken — but until someone with a big machine
-reports back, "not compiled/proved by us" remains the honest label.
+`--name binary_search` matters for 02: its proof files import
+`Rattle.binary_search.…`. From-scratch alternative: bootstrap upstream
+([02 — Install & bootstrap](../docs/02-install-and-bootstrap.md)) and use the
+Bazel layout (`MODULE.bazel` here follows upstream `rattle/tests/outside`).
 
 ## مثال‌ها به فارسی
 
@@ -69,8 +69,9 @@ reports back, "not compiled/proved by us" remains the honest label.
 (پیش‌شرط مرتب بودن و پس‌شرط یافت‌شدن/نشدن)، تبدیل رقم فارسی و انگلیسی با بازه‌های
 قفل‌شده، و سال کبیسه‌ی جلالی با قاعده‌ی چرخه‌ی ۳۳ ساله (۱۴۰۳ کبیسه، ۱۴۰۴ نیست).
 این مثال‌ها از ریپوی همراه [rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa)
-آینه شده‌اند. صادقانه: روی ماشین ما کامپایل و اثبات نشده‌اند چون بوت‌استرپ Rattle
-۳۲ گیگ رم می‌خواهد؛ اگر ماشین بزرگی داری، بیلدشان کن و هدف‌های باز را گزارش بده.
+آینه شده‌اند. هر چهار مثال در ۱۹ دسامبر ۲۰۲۶ با تولچین آماده‌ی غیررسمی rattleup
+روی ماشین ۴ هسته‌ای/۷ گیگی ما کامپایل و اثبات شدند (لاگ کامل در
+research/compile-log.md).
 
 ---
 

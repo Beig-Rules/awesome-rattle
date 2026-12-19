@@ -1,6 +1,8 @@
-# 03 — Language tour
+# 03 — Rattle language tour: ownership, linear types & proof goals
 
 ← [02 — Install & bootstrap](02-install-and-bootstrap.md) · Next: [04 — Contracts & proofs](04-contracts-and-proofs.md)
+
+*A tour of the Rattle programming language for Rust programmers: ownership, linear types, threads, SIMD and what is missing.*
 
 Rattle should feel familiar if you know Rust: single owner per value, `&` for
 many readers, `&mut` for one writer, structs, enums, pattern matching,

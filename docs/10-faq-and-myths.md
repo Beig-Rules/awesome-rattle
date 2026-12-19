@@ -1,6 +1,8 @@
-# 10 — FAQ & myths
+# 10 — Rattle FAQ & myths: production-ready? bug-free?
 
 ← [09 — Complementary tools](09-complementary-tools.md) · Next: [11 — Community & resources](11-community-and-resources.md)
+
+*Rattle programming language FAQ: is it production-ready, does verified mean bug-free, and other common traps.*
 
 Short answers first, then the nuance. Sources: upstream `README.md`,
 `rattle/README.md`, `rattle/docs/GUIDE.md`, `rattle/docs/THREAT_MODEL.md`.

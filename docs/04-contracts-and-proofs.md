@@ -1,6 +1,8 @@
-# 04 — Contracts & proofs
+# 04 — Rattle contracts & proofs: requires, ensures, invariants
 
 ← [03 — Language tour](03-language-tour.md) · Next: [05 — AnTT](05-antt-proof-assistant.md)
+
+*How Rattle contracts work: requires/ensures, proof obligations, loop invariants, models and tactics in AnTT.*
 
 A contract states what a function assumes and what it guarantees. This chapter
 is the working core of Rattle: clause syntax, how clauses see values, specs,

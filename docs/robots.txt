@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beig-rules.github.io/awesome-rattle/sitemap.xml

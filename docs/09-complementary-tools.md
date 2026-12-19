@@ -1,6 +1,8 @@
-# 09 — Complementary tools
+# 09 — Rattle tools: Bazel, musl, agent skills, CI & editor setup
 
 ← [08 — Project ideas](08-project-ideas.md) · Next: [10 — FAQ & myths](10-faq-and-myths.md)
+
+*Complementary tools for Rattle development: Bazel/Bazelisk, the musl target, Claude/Cursor agent skills, CI and proof debugging.*
 
 Rattle doesn't live alone: Bazel builds it, musl is its libc story, agent
 skills teach models to write it, and your editor/CI choices decide whether

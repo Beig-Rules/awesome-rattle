@@ -72,3 +72,19 @@ is needed for example 02 because its proof files import
 and produced a verdict + executable, reusing its recorded standard-library
 proofs. It does not mean the compiler, the library proofs, or rattleup's
 build were independently verified by us.
+
+## Update 2026-12-19 (later same day): three more proved examples
+
+Examples 05–07 were added and proved the same way (`rattle-run --proved
+--threads 2`, verdict produced, test program exits 7):
+
+```sh
+rattle-run --proved --threads 2 examples/05-ledger-core   # withdraw/deposit
+rattle-run --proved --threads 2 examples/06-safe-parser   # digit parsing
+rattle-run --proved --threads 2 examples/07-jalali-date   # month lengths
+```
+
+Lesson: `≤`/`≥` are contract syntax only — code bodies need `<=`/`>=`
+(the compiler rejects the Unicode operators in expressions). Seven
+examples total, all proved. CI now re-proves all seven on every push
+and weekly (`.github/workflows/prove.yml`).

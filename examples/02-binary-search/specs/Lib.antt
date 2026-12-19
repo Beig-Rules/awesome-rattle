@@ -10,7 +10,6 @@ use std.List.Perm
 from std.Path use ap, subst, sym, ◌∙◌
 
 -- Sortedness as a proposition over the mathematical list model of the slice.
+-- Pairwise form: earlier elements never exceed later ones.
 abbrev pub sorted : List ℕ → Type 0
-sorted [] = ⊤
-sorted [ _ ] = ⊤
-sorted (x ∷ y ∷ rest) = (x ≤ y) × sorted (y ∷ rest)
+sorted xs = (i j a b : ℕ) → i ≤ j → get_elem? xs i ≡ Some a → get_elem? xs j ≡ Some b → a ≤ b

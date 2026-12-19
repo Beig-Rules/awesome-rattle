@@ -1,0 +1,25 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.binary_search.crate.given use binary_search-given
+from Rattle.binary_search.specs use sorted
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from native.List use
+    elements, get_elem?, get_elem?-eq-get_or, get_elem?-eq-none, get_or, lengths, replicate, set
+from std.List use Perm, append-nil, append_assoc, map, reverse
+use std.List.Perm
+from std.Path use ap, subst, sym, ◌∙◌
+
+-- Loop invariant sketch, following the `find` invariant shape in
+-- skills/rattle/SKILL.md. TODO-verify on a machine that can build Rattle:
+-- the invariant must also carry "key is not below low / not at-or-above high"
+-- facts (from sortedness) for the miss clause to close.
+abbrev pub binary_search {𝓁} : binary_search-given {𝓁, _}
+binary_search = record {
+  loop-low = λ now. now.low ≤ now.high × now.high ≤ length now.items.now;
+  loop-low-measure = λ now. now.high - now.low;
+}

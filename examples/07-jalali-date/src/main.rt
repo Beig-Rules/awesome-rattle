@@ -1,0 +1,40 @@
+#![targets("x86_64-linux")]
+
+// Jalali (Persian calendar) month lengths:
+// months 1-6 have 31 days, 7-11 have 30, Esfand (12) has 29 or 30 in a leap year.
+#[total]
+pub fn month_len(month: u32, leap: bool) -> u32
+    requires { 1 ≤ month }
+    requires { month ≤ 12 }
+    ensures { result ≡ specs.month_len month leap }
+    ensures bounded_lo { 29 ≤ result }
+    ensures bounded_hi { result ≤ 31 }
+{
+    if month <= 6 {
+        31
+    } else if month <= 11 {
+        30
+    } else if leap {
+        30
+    } else {
+        29
+    }
+}
+
+// A day is valid when it lies inside its month.
+#[total]
+pub fn is_valid_day(month: u32, day: u32, leap: bool) -> bool
+    requires { 1 ≤ month }
+    requires { month ≤ 12 }
+    ensures { result ≡ specs.is_valid_day month day leap }
+{
+    if day >= 1 { day <= month_len(month, leap) } else { false }
+}
+
+fn main() -> u8 {
+    if month_len(1, false) == 31 {
+        if month_len(12, true) == 30 {
+            if is_valid_day(12, 30, false) { 1 } else { 7 }
+        } else { 2 }
+    } else { 0 }
+}

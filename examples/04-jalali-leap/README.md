@@ -8,7 +8,7 @@ The Persian calendar's 33-year cycle: a year is leap iff `year % 33` is one of
 است؛ ۱۴۰۳ کبیسه و ۱۴۰۴ غیرکبیسه.
 
 Pattern source: Bool-equality clauses in upstream `skills/rattle/SKILL.md`.
-Status: not compiled by us — see the honesty box in the root README.
+Status: **compiled and proved** 2026-12-19 with the unofficial rattleup toolchain (upstream commit 3237c1496); the test program exits 7. See the root README status box.
 
 ---
 Part of [awesome-rattle](../../README.md) · [Examples index](../README.md) · Companion repo: [Beig-Rules/rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa)

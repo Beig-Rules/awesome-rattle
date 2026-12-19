@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 — Rattle project ideas: 12 buildable verified-software projects | Rattle Programming Language Guide — آموزش زبان رتل</title>
+<meta name="description" content="Ranked project ideas to build with the Rattle programming language, each with a contract sketch. — Rattle programming language guide in English with Persian summary (آموزش زبان برنامه‌نویسی Rattle / رتل).">
+<meta name="keywords" content="Rattle programming language, Anthropic Rattle, AnTT, contracts, proofs, formal verification, زبان برنامه‌نویسی Rattle, آموزش رتل">
+<link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/chapters/08-project-ideas.html">
+<link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/chapters/08-project-ideas.html">
+<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/chapters/08-project-ideas.html">
+<link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/chapters/08-project-ideas.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="awesome-rattle">
+<meta property="og:title" content="08 — Rattle project ideas: 12 buildable verified-software projects">
+<meta property="og:description" content="Ranked project ideas to build with the Rattle programming language, each with a contract sketch.">
+<meta property="og:url" content="https://beig-rules.github.io/awesome-rattle/chapters/08-project-ideas.html">
+<meta property="og:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="08 — Rattle project ideas: 12 buildable verified-software projects">
+<meta name="twitter:description" content="Ranked project ideas to build with the Rattle programming language, each with a contract sketch.">
+<meta name="twitter:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "08 — Rattle project ideas: 12 buildable verified-software projects", "description": "Ranked project ideas to build with the Rattle programming language, each with a contract sketch.", "url": "https://beig-rules.github.io/awesome-rattle/chapters/08-project-ideas.html", "inLanguage": ["en", "fa"], "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Beig-Rules", "url": "https://github.com/Beig-Rules"}, "isPartOf": {"@type": "WebSite", "name": "awesome-rattle", "url": "https://beig-rules.github.io/awesome-rattle/"}, "about": ["Rattle programming language", "Anthropic", "AnTT", "formal verification"]}</script>
+<style>
+body{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}
+main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
+a{color:#38e1ff} code{background:#0d1b36;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0a1730;padding:16px;border-radius:12px;overflow-x:auto} pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto} th,td{border:1px solid #22355e;padding:8px 10px;text-align:left}
+blockquote{border-inline-start:4px solid #f5b301;margin:16px 0;padding:4px 16px;background:#0a1730;border-radius:0 10px 10px 0}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}
+footer{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}
+[dir=rtl]{font-family:Tahoma,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../">awesome-rattle — Rattle guide A to Z</a> <a href="01-what-is-rattle.html">01</a> · <a href="02-install-and-bootstrap.html">02</a> · <a href="03-language-tour.html">03</a> · <a href="04-contracts-and-proofs.html">04</a> · <a href="05-antt-proof-assistant.html">05</a> · <a href="06-verification-chain-and-trust-gaps.html">06</a> · <a href="07-ideal-use-cases.html">07</a> · <a href="08-project-ideas.html">08</a> · <a href="09-complementary-tools.html">09</a> · <a href="10-faq-and-myths.html">10</a> · <a href="11-community-and-resources.html">11</a> · <a href="12-glossary-fa-en.html">12</a></nav>
+<main>
+<h1>08 — Rattle project ideas: 12 buildable verified-software projects</h1>
+<p>← <a href="07-ideal-use-cases.html">07 — Ideal use cases</a> · Next: <a href="09-complementary-tools.html">09 — Complementary tools</a></p>
+<p><em>Ranked project ideas to build with the Rattle programming language, each with a contract sketch.</em></p>
+<p>Ranked buildable projects, smallest proof first. Each has a contract sketch.</p>
+<blockquote><strong>Sketches are Rattle-ish pseudocode, clearly labelled as such.</strong> They follow the clause shapes in upstream <code>rattle/docs/GUIDE.md</code> and <code>skills/rattle/SKILL.md</code>, but spec names (<code>specs.…</code>) are invented for the sketch and nothing here was compiled or proved by us (our machine cannot bootstrap Rattle — see <a href="02-install-and-bootstrap.html">02</a>). Treat each sketch as a spec-writing exercise: the real work is defining <code>specs.…</code> in AnTT.</blockquote>
+<p>Difficulty key: ★ spec is the work, proof mostly tactic · ★★ loop invariants needed · ★★★ induction lemmas + careful invariants · ★★★★ research-grade.</p>
+<h2>1. Money arithmetic core ★</h2>
+<p>Saturating/checked add-sub-mul on minor units, explicit rounding modes, split-by-weights that conserves the total.</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn split(total: u64, weights: &amp;[u32]) -&gt; Vec&lt;u64&gt;
+    requires { 0 &lt; length weights.now }
+    ensures { specs.sum result ≡ total }              // conservation
+    ensures { length result ≡ length weights.now }</code></pre>
+<p>Why first: extends <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">example 01</a>; conservation is the invariant every billing bug violates.</p>
+<h2>2. Jalali calendar core ★</h2>
+<p>Leap rule (done in <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">example 04</a>) → days-in-month, day-of-year, Jalali ⇄ day-count conversion with round-trip proof.</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn to_day_count(y: u32, m: u32, d: u32) -&gt; u64
+    requires { specs.valid_jalali y m d }
+    ensures { specs.from_day_count result ≡ (y, m, d) }   // round-trip</code></pre>
+<h2>3. Persian text normalization core ★★</h2>
+<p>Digit conversion (<a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">example 03</a>) grown up: Arabic ي/ك → Persian ی/ک, ZWNJ handling, digit-block unification over byte lists, idempotence as the headline property.</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn normalize(input: &amp;[u8]) -&gt; Vec&lt;u8&gt;
+    ensures { specs.normalize result ≡ result }        // idempotent
+    ensures { length result ≤ length input.now }       // never grows (TODO-verify: depends on rules chosen)</code></pre>
+<p>The contract forces you to decide the normalization rules <em>as mathematics</em> first — which is where real-world normalizers usually go wrong.</p>
+<h2>4. Rate limiter / token bucket ★★</h2>
+<p>Pure state machine: refill by elapsed time, admit iff tokens suffice, never exceed capacity, never go negative.</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn admit(&amp;mut self, now: u64, cost: u32) -&gt; bool
+    ensures { self.new.tokens ≤ self.capacity }
+    ensures { result ≡ true → self.new.tokens ≡ specs.refilled self.old now - cost }</code></pre>
+<h2>5. Config parser (INI / key=value) ★★</h2>
+<p>Total parser: every input yields <code>Ok(config)</code> or a located <code>Err</code>, never a panic; accepted inputs re-serialize to an equivalent config.</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn parse(input: &amp;[u8]) -&gt; Result&lt;Config, ParseError&gt;
+    ensures { specs.is_ok result → specs.parse (specs.render result) ≡ result }</code></pre>
+<h2>6. CSV parser core ★★</h2>
+<p>RFC-4180-ish field splitting with quoted-field rules; row count and field count invariants; no-panic totality over arbitrary bytes (the fuzzing property, proved).</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn parse_row(input: &amp;[u8]) -&gt; Result&lt;Vec&lt;Vec&lt;u8&gt;&gt;, CsvError&gt;
+    ensures { specs.is_ok result → specs.render_row result ≡ specs.canonical input.now }</code></pre>
+<h2>7. Verified JSON parser ★★★</h2>
+<p>The flagship parser project: full JSON grammar as an AnTT spec function, parser proved equal to it, depth limit as a <code>requires</code>/error case rather than a stack overflow.</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn parse_json(input: &amp;[u8]) -&gt; Result&lt;Value, JsonError&gt;
+    ensures { result ≡ specs.json_parse input.now }</code></pre>
+<p>Effort warning: the spec alone is a serious AnTT exercise; string escapes and number grammar are where proofs go to die. Start with a JSON <em>subset</em> (no floats) and grow.</p>
+<h2>8. Compression codec (RLE → LZ77-lite) ★★★</h2>
+<p>Run-length encoding first (round-trip in an afternoon), then a small dictionary codec. Upstream&#x27;s verified zlib proves the ceiling is high; your version proves <em>you</em> can do invariants over sliding windows.</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn decompress(input: &amp;[u8]) -&gt; Result&lt;Vec&lt;u8&gt;, CodecError&gt;
+    ensures { specs.is_ok result → specs.compress result ≡ specs.canonical input.now }</code></pre>
+<h2>9. Crypto primitive wrapper (functional core only) ★★★</h2>
+<p>e.g. a ChaCha quarter-round or SHA-256 compression function proved equal to its spec, test vectors as <code>ensures</code> on constants. ⚠️ Functional correctness only — constant-time/side-channel resistance is an open question upstream (<a href="07-ideal-use-cases.html">07</a>); never market this as secure crypto.</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn quarter_round(state: [u32; 16]) -&gt; [u32; 16]
+    ensures { result ≡ specs.quarter_round state }</code></pre>
+<h2>10. Ledger core ★★★</h2>
+<p>Append-only entries, balance = fold of entries, transfers conserve total, no account goes negative without an explicit overdraft flag in the model.</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn transfer(&amp;mut self, from: u32, to: u32, amount: u64) -&gt; Result&lt;(), LedgerError&gt;
+    ensures { specs.total_balance self.new ≡ specs.total_balance self.old }
+    ensures { specs.is_ok result → specs.balance self.new from ≡ specs.balance self.old from - amount }</code></pre>
+<h2>11. Sorted-structure kernel: merge / dedup / intersect ★★</h2>
+<p>Two-pointer merges with <code>Perm</code>-style postconditions; the natural sequel to <a href="https://github.com/Beig-Rules/awesome-rattle/tree/main/examples">example 02</a> and good invariant training.</p>
+<pre><code>// pseudocode sketch
+#[total]
+pub fn merge(a: &amp;[u32], b: &amp;[u32]) -&gt; Vec&lt;u32&gt;
+    requires { specs.sorted a.now × specs.sorted b.now }
+    ensures { specs.sorted result × specs.perm result (a.now ++ b.now) }</code></pre>
+<h2>12. Expression compiler, your turn ★★★★</h2>
+<p>Rebuild upstream&#x27;s <code>exprc</code> idea at your scale: interpreter as spec, compiler to a tiny bytecode, theorem = compiled program prints what the interpreter returns. The capstone that teaches why the backend theorem matters.</p>
+<h2>Choosing and scoping</h2>
+<ul><li>Pick by spec crispness, not glamour: if you can&#x27;t write <code>specs.…</code> on one screen, shrink the project until you can.</li><li>Sequence: arithmetic/calendar (★) → state machine/parser (★★) → codec/ledger (★★★). Each rung teaches the invariant style the next needs.</li><li>Keep IO at the edge: <code>#[unconfined]</code> <code>main</code> printing results of a <code>#[total]</code> core, exactly as upstream&#x27;s <code>cat</code> pattern suggests.</li><li>Publish the spec and the open goals, not just green builds — with an unmaintained toolchain, the AnTT spec is the durable artifact.</li></ul>
+<h2 lang="fa" dir="rtl">خلاصه فارسی</h2>
+<p lang="fa" dir="rtl">ایده‌ها از آسان به سخت رتبه‌بندی شده‌اند و هرکدام اسکچ قرارداد دارد (شبه‌کد Rattle-مانند، کامپایل‌نشده و با نام‌های spec فرضی): هسته‌ی حساب پول، تقویم جلالی کامل، نرمال‌سازی متن فارسی با خاصیت idempotent، محدودکننده‌ی نرخ، پارسر کانفیگ و CSV، پارسر JSON، کدک فشرده‌سازی، هسته‌ی تابعی رمزنگاری (فقط درستی تابعی، نه امنیت کانال جانبی)، دفتر کل، ادغام لیست‌های مرتب و در پایان کامپایلر عبارت. قاعده‌ی انتخاب: اگر spec در یک صفحه جا نمی‌شود، پروژه را کوچک‌تر کن؛ IO را در لبه نگه دار و هسته را <code>#[total]</code> بنویس.</p>
+<p><a href="07-ideal-use-cases.html">← Previous chapter</a> <a href="09-complementary-tools.html">Next chapter →</a></p>
+</main>
+<footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
+</body>
+</html>

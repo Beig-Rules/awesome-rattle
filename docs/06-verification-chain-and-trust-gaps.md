@@ -1,6 +1,8 @@
-# 06 — Verification chain & trust gaps
+# 06 — Rattle verification chain & trust gaps: verified down to x86?
 
 ← [05 — AnTT](05-antt-proof-assistant.md) · Next: [07 — Ideal use cases](07-ideal-use-cases.md)
+
+*What Rattle actually proves: the verification chain from source to x86 bytes, and every trusted link and known hole.*
 
 "Verified down to the bytes" is the headline. This chapter is the fine print:
 exactly which links in the chain are proved, which are trusted, and which are

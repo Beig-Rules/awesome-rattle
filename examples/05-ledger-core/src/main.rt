@@ -1,0 +1,32 @@
+#![targets("x86_64-linux")]
+
+// Ledger core: a balance that can never go negative.
+// withdraw is only callable when amount <= balance (requires),
+// and the result plus the amount reconstructs the old balance.
+#[total]
+pub fn withdraw(balance: u32, amount: u32) -> u32
+    requires { amount ≤ balance }
+    ensures { result + amount ≡ balance }
+    ensures never_negative { result ≤ balance }
+{
+    balance - amount
+}
+
+// Deposit saturates at u32::MAX instead of overflowing.
+#[total]
+pub fn deposit(balance: u32, amount: u32) -> u32
+    ensures { result ≡ specs.sat_add balance amount }
+    ensures bounded { result ≤ 4294967295 }
+{
+    if balance > u32::MAX - amount {
+        u32::MAX
+    } else {
+        balance + amount
+    }
+}
+
+fn main() -> u8 {
+    if withdraw(100, 30) == 70 {
+        if deposit(4000000000, 1000000000) == u32::MAX { 7 } else { 1 }
+    } else { 0 }
+}

@@ -1,0 +1,27 @@
+#![total]
+
+// ASCII digit <-> Persian digit (U+06F0..U+06F9) by codepoint offset.
+// Offset: 0x06F0 - 0x30 = 1728. The contracts lock the input/output ranges.
+pub fn ascii_to_fa(c: u32) -> u32
+    requires { 48 ≤ c }
+    requires { c ≤ 57 }
+    ensures { result ≡ c + 1728 }
+    ensures in_fa_range { 1776 ≤ result }
+    ensures in_fa_range_hi { result ≤ 1785 }
+{
+    c + 1728
+}
+
+pub fn fa_to_ascii(c: u32) -> u32
+    requires { 1776 ≤ c }
+    requires { c ≤ 1785 }
+    ensures { result ≡ c - 1728 }
+    ensures in_ascii_range { 48 ≤ result }
+    ensures in_ascii_range_hi { result ≤ 57 }
+{
+    c - 1728
+}
+
+fn main() -> u8 {
+    if ascii_to_fa(53) == 1781 { if fa_to_ascii(1781) == 53 { 7 } else { 1 } } else { 0 }
+}

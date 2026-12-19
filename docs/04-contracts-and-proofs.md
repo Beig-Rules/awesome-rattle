@@ -184,7 +184,7 @@ Our [saturating-add example](../examples/01-saturating-add/README.md) is the
 `sat_add` is `min(x + y, 4294967295)` in the spec, so overflow saturates by
 proof, not by hope — and the `x + y` in the body still generates its own
 no-overflow goal, discharged by the branch condition. Status: written from
-upstream patterns, **not compiled/proved by us** (see README warning box).
+upstream patterns and **compiled + proved 2026-12-19** via the unofficial rattleup toolchain (see [compile log](../research/compile-log.md)).
 
 ## خلاصه فارسی
 

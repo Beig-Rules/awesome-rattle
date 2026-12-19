@@ -1,6 +1,8 @@
-# 05 — AnTT, the proof assistant
+# 05 — AnTT proof assistant: Rattle's cubical type theory
 
 ← [04 — Contracts & proofs](04-contracts-and-proofs.md) · Next: [06 — Verification chain & trust gaps](06-verification-chain-and-trust-gaps.md)
+
+*AnTT explained: the proof assistant behind the Rattle programming language, its tactics, trusted base and learning path.*
 
 AnTT (pronounced "ant") is the dependent type theory and proof assistant in
 which Rattle contracts and proofs are written. You can learn it without the

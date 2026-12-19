@@ -1,6 +1,8 @@
-# 🐍 awesome-rattle — Rattle, A to Z
+# 🐍 Rattle Programming Language — Awesome Rattle Guide, A to Z
 
-**Rattle is Anthropic's Rust-like verified language: functions carry `requires`/`ensures` contracts written in the AnTT proof assistant.**
+![Rattle programming language by Anthropic — contracts, proofs and AnTT, explained in English and Persian](docs/og.png)
+
+**The Rattle programming language is Anthropic's Rust-like verified language (زبان برنامه‌نویسی Rattle، «رتل»، از Anthropic): functions carry `requires`/`ensures` contracts written in the AnTT proof assistant.**
 **The compiler turns contracts into proof obligations and carries the guarantee through a verified backend, down to the executable's x86 bytes.**
 **This repo is the missing field guide: what it is, how to build it, how to write and prove programs, where it shines, and what to build with it.**
 
@@ -29,6 +31,7 @@
 - [Chapters](#chapters)
 - [Examples](#examples)
 - [Who this is for](#who-this-is-for)
+- [Rattle FAQ — quick answers](#rattle-faq--quick-answers)
 - [خلاصه فارسی کامل](#خلاصه-فارسی-کامل)
 
 ## Quickstart
@@ -117,6 +120,48 @@ box above.
 
 Not for: anyone shipping production software on Rattle today. See
 [07 — Ideal use cases](docs/07-ideal-use-cases.md) for the honest boundary.
+
+## Rattle FAQ — quick answers
+
+**What is the Rattle programming language?**
+Rattle is a Rust-like, dependently-typed programming language from Anthropic
+(released 17 Dec 2026, Apache-2.0) where functions carry `requires`/`ensures`
+contracts and the compiler checks machine-verified proofs, via the AnTT proof
+assistant, down to the executable's x86 bytes. Start with
+[01 — What is Rattle?](docs/01-what-is-rattle.md).
+
+**Who made Rattle?**
+Anthropic, the company behind Claude, published it at
+[anthropics/rattle](https://github.com/anthropics/rattle) as an unmaintained
+research preview — not production software.
+
+**Rattle vs Rust — what is the difference?**
+Rust proves memory safety; Rattle aims to prove functional correctness too:
+contracts state what a function must do, and proof obligations must close
+before the program builds. Rattle types are linear by default and operators
+generate proof goals instead of runtime checks. See the
+[language tour](docs/03-language-tour.md) and
+[contracts & proofs](docs/04-contracts-and-proofs.md).
+
+**How do I install or run Rattle?**
+There are no release binaries: you bootstrap the compiler on x86-64 Linux
+(4–6 hours, 12 cores, 32 GiB RAM), or learn AnTT alone (~15 min, 9 GiB).
+Exact commands and cloud sizing: [02 — Install & bootstrap](docs/02-install-and-bootstrap.md).
+
+**What is AnTT?**
+AnTT is Rattle's cubical-type-theory proof assistant — where specs and proofs
+live. Chapter: [05 — AnTT](docs/05-antt-proof-assistant.md).
+
+**Is Rattle production-ready?**
+No. Upstream says research preview, not maintained, not security audited.
+Trust gaps are mapped in
+[06 — Verification chain & trust gaps](docs/06-verification-chain-and-trust-gaps.md);
+more traps in [10 — FAQ & myths](docs/10-faq-and-myths.md).
+
+**آموزش زبان برنامه‌نویسی Rattle به فارسی کجاست؟**
+همین‌جا: هر ۱۲ فصل خلاصه‌ی فارسی دارد، واژه‌نامه‌ی فارسی/انگلیسی در
+[فصل ۱۲](docs/12-glossary-fa-en.md) است و مثال‌های قراردادمحور (رقم فارسی،
+کبیسه‌ی جلالی) در بخش Examples آمده‌اند.
 
 ## خلاصه فارسی کامل
 

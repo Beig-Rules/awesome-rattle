@@ -9,7 +9,7 @@ wide-regex-range bug, ruled out by proof instead of by care.
 هرگز اشتباهی وارد تبدیل نمی‌شود.
 
 Pattern source: contract clauses in upstream `rattle/docs/GUIDE.md`.
-Status: not compiled by us — see the honesty box in the root README.
+Status: **compiled and proved** 2026-12-19 with the unofficial rattleup toolchain (upstream commit 3237c1496); the test program exits 7. See the root README status box.
 
 ---
 Part of [awesome-rattle](../../README.md) · [Examples index](../README.md) · Companion repo: [Beig-Rules/rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa)

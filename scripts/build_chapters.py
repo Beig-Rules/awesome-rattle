@@ -74,17 +74,39 @@ for p in chapters:
     desc = (intro.group(1) if intro else title)[:300]
     meta.append((p.stem, title, desc, md))
 
+RELATED = {
+ "01": ["03", "04", "06"], "02": ["09", "04", "10"], "03": ["04", "01", "05"],
+ "04": ["05", "03", "06"], "05": ["04", "06", "03"], "06": ["04", "05", "10"],
+ "07": ["08", "01", "10"], "08": ["07", "04", "09"], "09": ["02", "04", "11"],
+ "10": ["01", "06", "07"], "11": ["01", "09", "12"], "12": ["04", "05", "01"],
+}
+by_num = {s[:2]: (s, t) for s, t, *_ in meta}
+
 for idx, (stem, title, desc, md) in enumerate(meta):
     url = f"{BASE}/chapters/{stem}.html"
     nav = " · ".join(f'<a href="{s}.html">{s[:2]}</a>' for s, *_ in meta)
     prev = f'<a href="{meta[idx-1][0]}.html">← Previous chapter</a>' if idx else ""
     nxt = f'<a href="{meta[idx+1][0]}.html">Next chapter →</a>' if idx < len(meta)-1 else ""
+    related = "".join(
+        f'<li><a href="{by_num[n][0]}.html">{html.escape(by_num[n][1])}</a></li>'
+        for n in RELATED.get(stem[:2], []))
     ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle",
         "headline": title, "description": desc, "url": url, "inLanguage": ["en", "fa"],
-        "dateModified": TODAY, "author": {"@type": "Person", "name": "Beig-Rules",
+        "datePublished": "2026-12-19", "dateModified": TODAY,
+        "author": {"@type": "Person", "name": "Beig-Rules",
+        "url": "https://github.com/Beig-Rules"},
+        "publisher": {"@type": "Person", "name": "Beig-Rules",
         "url": "https://github.com/Beig-Rules"},
         "isPartOf": {"@type": "WebSite", "name": "awesome-rattle", "url": BASE + "/"},
         "about": ["Rattle programming language", "Anthropic", "AnTT", "formal verification"]},
+        ensure_ascii=False)
+    crumbs = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "awesome-rattle — Rattle guide A to Z",
+             "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Chapters",
+             "item": BASE + "/#chapters"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": url}]},
         ensure_ascii=False)
     page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -96,7 +118,7 @@ for idx, (stem, title, desc, md) in enumerate(meta):
 <meta name="keywords" content="Rattle programming language, Anthropic Rattle, AnTT, contracts, proofs, formal verification, زبان برنامه‌نویسی Rattle, آموزش رتل">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en" href="{url}">
-<link rel="alternate" hreflang="fa" href="{url}">
+<link rel="alternate" hreflang="fa" href="{BASE}/fa.html">
 <link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="awesome-rattle">
@@ -109,6 +131,7 @@ for idx, (stem, title, desc, md) in enumerate(meta):
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{BASE}/og.png">
 <script type="application/ld+json">{ld}</script>
+<script type="application/ld+json">{crumbs}</script>
 <style>
 body{{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}}
 main{{max-width:820px;margin:0 auto;padding:24px 20px 64px}}
@@ -119,20 +142,31 @@ blockquote{{border-inline-start:4px solid #f5b301;margin:16px 0;padding:4px 16px
 nav.top{{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}}
 footer{{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}}
 [dir=rtl]{{font-family:Tahoma,system-ui,sans-serif}}
+.meta{{color:#9db4dd;font-size:.92em}}
 </style>
 </head>
 <body>
 <nav class="top"><a href="../">awesome-rattle — Rattle guide A to Z</a> {nav}</nav>
 <main>
+<p class="meta">By <a href="https://github.com/Beig-Rules" rel="author">Beig-Rules</a> · Last updated <time datetime="{TODAY}">{TODAY}</time> · <a href="../fa.html" lang="fa">نسخه فارسی راهنما</a></p>
 {convert(md)}
 <p>{prev} {nxt}</p>
+<section aria-label="Related chapters">
+<h2>Related chapters</h2>
+<ul>{related}</ul>
+<p>New to Rattle? Start with <a href="../install-rattle.html">how to install and run Rattle</a>,
+compare it in <a href="../rattle-vs-rust.html">Rattle vs Rust</a>, or read the
+<a href="../fa.html" lang="fa">آموزش فارسی زبان برنامه‌نویسی Rattle</a>.</p>
+</section>
 </main>
 <footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
 </body>
 </html>"""
     (OUT / f"{stem}.html").write_text(page)
 
-urls = [(BASE + "/", "1.0")] + [(f"{BASE}/chapters/{s}.html", "0.8") for s, *_ in meta]
+urls = [(BASE + "/", "1.0"), (BASE + "/fa.html", "0.9"),
+        (BASE + "/rattle-vs-rust.html", "0.9"), (BASE + "/install-rattle.html", "0.9")] + \
+       [(f"{BASE}/chapters/{s}.html", "0.8") for s, *_ in meta]
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sitemap += "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>{p}</priority></url>\n" for u, p in urls)
 sitemap += "</urlset>\n"

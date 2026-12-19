@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 — Rattle verification chain &amp; trust gaps: verified down to x86? | Rattle Programming Language Guide — آموزش زبان رتل</title>
+<meta name="description" content="What Rattle actually proves: the verification chain from source to x86 bytes, and every trusted link and known hole. — Rattle programming language guide in English with Persian summary (آموزش زبان برنامه‌نویسی Rattle / رتل).">
+<meta name="keywords" content="Rattle programming language, Anthropic Rattle, AnTT, contracts, proofs, formal verification, زبان برنامه‌نویسی Rattle, آموزش رتل">
+<link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/chapters/06-verification-chain-and-trust-gaps.html">
+<link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/chapters/06-verification-chain-and-trust-gaps.html">
+<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/chapters/06-verification-chain-and-trust-gaps.html">
+<link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/chapters/06-verification-chain-and-trust-gaps.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="awesome-rattle">
+<meta property="og:title" content="06 — Rattle verification chain &amp; trust gaps: verified down to x86?">
+<meta property="og:description" content="What Rattle actually proves: the verification chain from source to x86 bytes, and every trusted link and known hole.">
+<meta property="og:url" content="https://beig-rules.github.io/awesome-rattle/chapters/06-verification-chain-and-trust-gaps.html">
+<meta property="og:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="06 — Rattle verification chain &amp; trust gaps: verified down to x86?">
+<meta name="twitter:description" content="What Rattle actually proves: the verification chain from source to x86 bytes, and every trusted link and known hole.">
+<meta name="twitter:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "06 — Rattle verification chain & trust gaps: verified down to x86?", "description": "What Rattle actually proves: the verification chain from source to x86 bytes, and every trusted link and known hole.", "url": "https://beig-rules.github.io/awesome-rattle/chapters/06-verification-chain-and-trust-gaps.html", "inLanguage": ["en", "fa"], "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Beig-Rules", "url": "https://github.com/Beig-Rules"}, "isPartOf": {"@type": "WebSite", "name": "awesome-rattle", "url": "https://beig-rules.github.io/awesome-rattle/"}, "about": ["Rattle programming language", "Anthropic", "AnTT", "formal verification"]}</script>
+<style>
+body{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}
+main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
+a{color:#38e1ff} code{background:#0d1b36;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0a1730;padding:16px;border-radius:12px;overflow-x:auto} pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto} th,td{border:1px solid #22355e;padding:8px 10px;text-align:left}
+blockquote{border-inline-start:4px solid #f5b301;margin:16px 0;padding:4px 16px;background:#0a1730;border-radius:0 10px 10px 0}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}
+footer{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}
+[dir=rtl]{font-family:Tahoma,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../">awesome-rattle — Rattle guide A to Z</a> <a href="01-what-is-rattle.html">01</a> · <a href="02-install-and-bootstrap.html">02</a> · <a href="03-language-tour.html">03</a> · <a href="04-contracts-and-proofs.html">04</a> · <a href="05-antt-proof-assistant.html">05</a> · <a href="06-verification-chain-and-trust-gaps.html">06</a> · <a href="07-ideal-use-cases.html">07</a> · <a href="08-project-ideas.html">08</a> · <a href="09-complementary-tools.html">09</a> · <a href="10-faq-and-myths.html">10</a> · <a href="11-community-and-resources.html">11</a> · <a href="12-glossary-fa-en.html">12</a></nav>
+<main>
+<h1>06 — Rattle verification chain &amp; trust gaps: verified down to x86?</h1>
+<p>← <a href="05-antt-proof-assistant.html">05 — AnTT</a> · Next: <a href="07-ideal-use-cases.html">07 — Ideal use cases</a></p>
+<p><em>What Rattle actually proves: the verification chain from source to x86 bytes, and every trusted link and known hole.</em></p>
+<p>&quot;Verified down to the bytes&quot; is the headline. This chapter is the fine print: exactly which links in the chain are proved, which are trusted, and which are known to have holes. Everything here is from upstream&#x27;s own <code>rattle/docs/THREAT_MODEL.md</code> (summary) and <code>THREAT_MODEL_DETAILS.md</code>, plus <code>README.md</code> security considerations. Upstream deserves credit: few projects publish their holes this clearly. Read it before you repeat the headline.</p>
+<h2>The chain</h2>
+<pre><code>Rattle source (.rt) + contracts (AnTT)
+        │  frontend lowering          ← TRUSTED (surface language has no
+        ▼                                defined semantics yet)
+MIR (formal semantics defined)  ──► proof obligations ──► AnTT checks proofs
+        │  verified backend (O3)      ← PROVED to preserve MIR semantics
+        ▼                                (programs without foreign code)
+x86-64 Linux executable bytes
+        │  runs on                    ← MODELLED: formal x86 + Linux model,
+        ▼                                tested, not proved to match reality
+real processor + real kernel          ← ASSUMED: no bugs, no debugger, …</code></pre>
+<p>The borrow checker and proof generator are <strong>not</strong> trusted — AnTT checks their output. That is the right shape: untrusted producers, small trusted checker. The question is always how small and how correct the trusted remainder is.</p>
+<h2>What a verified build guarantees</h2>
+<p>Assuming the trusted base is correct, every run of a verified executable:</p>
+<ul><li>has <strong>no undefined behavior</strong>, for any input and any thread schedule;</li><li>meets <code>main</code>&#x27;s contract, including never panicking if the contract says so;</li><li><strong>terminates</strong> if <code>main</code> is total, no thread is starved, and Linux answers the runtime&#x27;s calls (a syscall may block, so total programs do no IO).</li></ul>
+<p>And what it does <strong>not</strong> guarantee:</p>
+<ul><li>Freedom from resource aborts: stack/heap/thread exhaustion can still kill it, and the backend theorem allows stack overflow at <em>any</em> call — a program that overflows immediately &quot;satisfies&quot; any contract. Run it to know it makes progress.</li><li>Anything about time, memory usage, or side channels. Liveness and constant-time are open questions upstream.</li><li>Anything at all for <code>--unproved</code> / <code>proved = False</code> builds — even safe code can corrupt memory there.</li><li>That your contract says what you think it says (see misleading contracts).</li></ul>
+<h2>The trusted base, item by item</h2>
+<table><thead><tr><th>Trusted component</th><th>Why it&#x27;s trusted</th><th>Risk note</th></tr></thead><tbody><tr><td><strong>AnTT</strong> kernel + elaborator + cache, and Rattle&#x27;s interface to them</td><td>New code; &quot;no person has read the kernel line by line&quot;</td><td>The single biggest trust item; slow-kernel recheck exists (<a href="05-antt-proof-assistant.html">05</a>)</td></tr><tr><td><strong>Frontend</strong> (source → MIR, contract reading)</td><td>Surface language has no defined semantics</td><td>A bug verifies the wrong program/statement; known silent miscompilations exist</td></tr><tr><td><strong>Definitions</strong>: MIR semantics, program logic, theorem statements, stdlib contracts</td><td>They define what &quot;correct&quot; means</td><td>Stdlib contracts are what rule out heap overflow/UAF/double-free — if they&#x27;re wrong, so is the guarantee</td></tr><tr><td><strong>Machine model</strong> (x86 + Linux)</td><td>Lean version tested (often emulated), not proved to match real systems</td><td>Model is known to miss some rare executions; AnTT version assumed equivalent to Lean version</td></tr><tr><td><strong>Driver</strong> invoking AnTT and writing the executable</td><td>Glue code</td><td>Acts on AnTT&#x27;s answer; trusted to do so faithfully</td></tr><tr><td><strong><code>rattle</code> executable</strong> itself</td><td>Backend source verified, but the binary links unverified AnTT + musl, built without proof checking</td><td>Theorems about the compiler don&#x27;t strictly carry over to the executable; bootstrap + recheck mitigate</td></tr><tr><td><strong>Build</strong>: Bazel, build rules, caches, SHA-256</td><td>Toolchain</td><td>Prechecked proofs = trusting whoever produced them; don&#x27;t share caches with untrusted jobs</td></tr></tbody></table>
+<p>Machine assumptions (nothing checks them at run time): x86-64-v3 processor the model covers; kernel behaving as Linux 6.18 intends; no debugger attached; no other process modifying memory/registers/executable; program never opens special files like its own <code>/proc</code> memory; fds 0/1/2 open at startup; resource limits leave room to start; no seccomp blocking needed calls; only certain signals delivered.</p>
+<h2>Known holes (upstream&#x27;s list, condensed)</h2>
+<ol><li><strong>Stale AnTT caches</strong> have accepted false statements (e.g. after an allowed axiom changed). Upstream has verified a false contract by running prover steps by hand through an earlier fault of this kind; known ways are now refused or surface in printed axioms, &quot;but there may be others&quot;, none known under Bazel. Defence: delete checked files + <code>.cache</code> after library changes; fresh-cache recheck for important theorems.</li><li><strong>Custom axioms</strong> whose inferred parts (tactic/instance/implicit/unfold) make their meaning depend on library build order, invisibly in the printed type. Upstream verified a false contract this way, including under Bazel. Defence: write those parts explicitly; same library order everywhere.</li><li><strong>Editing during a build</strong> — the result may describe earlier text. Delete outputs/caches, rebuild.</li><li><strong>Misleading contracts</strong> — <code>Some LIMIT</code> binds a variable and matches any <code>Some</code>. No warning. Review contracts as the actual specification.</li><li><strong>Unlinked libraries</strong> — a library may contain unproved modules; some checks only run on whole programs. Only rely on contracts from a verified program.</li><li><strong>Frontend miscompilations</strong> — best-effort correctness; e.g. picking a different method than expected. The proof then describes the MIR produced, not the source you read.</li><li><strong>Foreign code</strong> — each FFI contract is an axiom; one false axiom voids everything, including memory safety; verification only reaches MIR, so backend FFI handling, linker and libc join the trusted base. Audit <code>NAME.verdict.axioms</code> after an up-to-date rebuild.</li><li><strong>Opt-in axioms</strong> (excluded middle, choice) — AnTT is <em>expected</em> consistent with them; not proven. Upstream&#x27;s logic/stdlib/compiler opt into none.</li></ol>
+<p>Testing note: upstream compared the frontend against an independent compiler, fuzzed the backend against the MIR interpreter, and had AI agents attack/audit nearly all of <code>rattle/</code> (not AnTT or the machine model): no miscompilations found in the verified backend for non-FFI programs, dozens of bugs in frontend/FFI/contracts, some still open and unlisted — &quot;since every search has found something, you should expect more.&quot;</p>
+<h2>How to reason about it honestly</h2>
+<ul><li><strong>Stronger than:</strong> testing, fuzzing, Rust&#x27;s type system alone, and source-level verifiers that trust LLVM — <em>for the properties your contract actually states</em>, on the modelled machine, assuming the trusted base.</li><li><strong>Weaker than:</strong> the headline. &quot;Verified&quot; = &quot;proved relative to MIR semantics, AnTT, the frontend&#x27;s lowering, and an x86/Linux model, with known holes and an unaudited, unmaintained codebase.&quot;</li><li><strong>Never</strong> use it to verify untrusted/malicious code, and don&#x27;t deploy on the strength of its proofs. Upstream says both, explicitly.</li><li>Practical posture for experiments: fresh caches, read printed axioms, review contracts like specs (they are), run the program, and treat a green build as strong evidence — not as a certificate.</li></ul>
+<h2 lang="fa" dir="rtl">خلاصه فارسی</h2>
+<p lang="fa" dir="rtl">زنجیره این است: سورس و قرارداد → (فرانت‌اند، مورد اعتماد) → MIR با معناشناسی رسمی → بک‌اند اثبات‌شده → بایت‌های x86 → مدل رسمی پردازنده و لینوکس (تست‌شده، نه اثبات‌شده که با واقعیت یکی است). بیلد راستی‌آزمایی‌شده یعنی: بدون رفتار تعریف‌نشده، پایبند قرارداد <code>main</code>، و در صورت total بودن خاتمه‌پذیر — ولی سرریز پشته/هیپ هنوز می‌تواند بکشدش و درباره‌ی زمان و کانال جانبی هیچ تضمینی نیست. پایه‌ی اعتماد شامل AnTT راستی‌آزمایی‌نشده، فرانت‌اند با باگ‌های شناخته‌شده، مدل ماشین و خود باینری <code>rattle</code> است؛ حفره‌های شناخته‌شده هم شامل کش کهنه، آکسیوم سفارشی، قرارداد گمراه‌کننده و FFI می‌شود. نتیجه‌ی صادقانه: شواهد بسیار قوی، نه گواهی مطلق؛ برای کد نامطمئن و استقرار تولیدی استفاده نکن.</p>
+<p><a href="05-antt-proof-assistant.html">← Previous chapter</a> <a href="07-ideal-use-cases.html">Next chapter →</a></p>
+</main>
+<footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
+</body>
+</html>

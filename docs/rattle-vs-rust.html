@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattle vs Rust — Anthropic's Verified Language Compared (2026)</title>
+<meta name="description" content="Rattle vs Rust compared: Anthropic's Rust-like verified language with requires/ensures contracts and AnTT proofs down to x86 bytes, vs Rust's memory safety. Guarantees, maturity, ecosystem, when to use which.">
+<meta name="keywords" content="Rattle vs Rust, Rattle programming language, Anthropic Rattle, Rust comparison, verified language, AnTT, contracts, formal verification, مقایسه Rattle و Rust">
+<meta name="author" content="Beig-Rules">
+<link rel="canonical" href="https://beig-rules.github.io/awesome-rattle/rattle-vs-rust.html">
+<link rel="alternate" hreflang="en" href="https://beig-rules.github.io/awesome-rattle/rattle-vs-rust.html">
+<link rel="alternate" hreflang="fa" href="https://beig-rules.github.io/awesome-rattle/fa.html">
+<link rel="alternate" hreflang="x-default" href="https://beig-rules.github.io/awesome-rattle/rattle-vs-rust.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="awesome-rattle">
+<meta property="og:title" content="Rattle vs Rust — Anthropic's Verified Language Compared">
+<meta property="og:description" content="Contracts and machine-checked proofs to x86 bytes vs memory safety: an honest Rattle vs Rust comparison.">
+<meta property="og:url" content="https://beig-rules.github.io/awesome-rattle/rattle-vs-rust.html">
+<meta property="og:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rattle vs Rust Compared">
+<meta name="twitter:description" content="Anthropic's verified Rattle vs Rust: guarantees, maturity, and when each one wins.">
+<meta name="twitter:image" content="https://beig-rules.github.io/awesome-rattle/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Rattle vs Rust — Anthropic's Verified Language Compared","description":"Rattle vs Rust: contracts and AnTT proofs to x86 bytes vs Rust memory safety — guarantees, maturity, ecosystem, when to use which.","url":"https://beig-rules.github.io/awesome-rattle/rattle-vs-rust.html","inLanguage":["en","fa"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Beig-Rules","url":"https://github.com/Beig-Rules"},"isPartOf":{"@type":"WebSite","name":"awesome-rattle","url":"https://beig-rules.github.io/awesome-rattle/"},"about":["Rattle programming language","Rust","Anthropic","AnTT","formal verification"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"awesome-rattle — Rattle guide A to Z","item":"https://beig-rules.github.io/awesome-rattle/"},{"@type":"ListItem","position":2,"name":"Rattle vs Rust","item":"https://beig-rules.github.io/awesome-rattle/rattle-vs-rust.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Rattle a replacement for Rust?","acceptedAnswer":{"@type":"Answer","text":"No. Rattle is Anthropic's unmaintained research preview for x86-64 Linux with no release binaries and an incomplete standard library. Rust is a mature production language. Rattle explores what Rust does not attempt: machine-checked functional correctness down to executable bytes."}},
+{"@type":"Question","name":"What does Rattle prove that Rust does not?","acceptedAnswer":{"@type":"Answer","text":"Rust proves memory and thread safety at source level and trusts its LLVM backend. Rattle additionally proves requires/ensures contracts about what each function computes, with AnTT proof terms checked through a verified backend against an x86/Linux model — the guarantee reaches the executable bytes, modulo the trusted frontend and AnTT itself."}},
+{"@type":"Question","name":"Can Rattle compile Rust code?","acceptedAnswer":{"@type":"Answer","text":"Rattle has a Rust dialect (#![dialect(Rust)] or .rs files) where ordinary Rust-like code runs with panicking overflow and NaN floats, but only safety is proved there, not functional correctness."}}
+]}
+</script>
+<style>
+body{background:#050b1a;color:#e8eefc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;margin:0}
+main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
+a{color:#38e1ff} code{background:#0d1b36;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0a1730;padding:16px;border-radius:12px;overflow-x:auto} pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto} th,td{border:1px solid #22355e;padding:8px 10px;text-align:left}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid #1b2c52;max-width:820px;margin:0 auto}
+footer{max-width:820px;margin:0 auto;padding:24px 20px;border-top:1px solid #1b2c52;color:#9db4dd}
+[dir=rtl]{font-family:Tahoma,system-ui,sans-serif;line-height:2}
+.meta{color:#9db4dd;font-size:.92em}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">awesome-rattle — Rattle guide A to Z</a> · <a href="fa.html" lang="fa">آموزش فارسی Rattle</a> · <a href="install-rattle.html">Install &amp; run Rattle</a> · <a href="chapters/01-what-is-rattle.html">What is Rattle?</a></nav>
+<main>
+<p class="meta">By <a href="https://github.com/Beig-Rules" rel="author">Beig-Rules</a> · Last updated <time datetime="2026-12-19">2026-12-19</time></p>
+<h1>Rattle vs Rust: Anthropic's verified language compared</h1>
+<p><strong>Rattle</strong> is Anthropic's Rust-like, dependently-typed verified language (released 17 Dec 2026): functions carry <code>requires</code>/<code>ensures</code> contracts, and the <strong>AnTT</strong> proof assistant machine-checks them through a verified backend down to the executable's x86 bytes. <strong>Rust</strong> is the mature production systems language whose ownership model proves memory and thread safety at source level. They look alike on the surface; the guarantee they sell is different.</p>
+
+<h2>Rattle vs Rust at a glance</h2>
+<table>
+<thead><tr><th></th><th>Rust</th><th>Rattle</th></tr></thead>
+<tbody>
+<tr><td>Maker / status</td><td>Community + Rust Foundation; production since 2015</td><td>Anthropic; research preview, not maintained, not for production</td></tr>
+<tr><td>Core guarantee</td><td>Memory + thread safety (no data races, no use-after-free)</td><td>Safety <em>plus</em> functional correctness: contracts proved per function</td></tr>
+<tr><td>Guarantee reaches</td><td>Source-level reasoning; LLVM backend trusted</td><td>Executable bytes, via verified backend + x86/Linux model</td></tr>
+<tr><td>Types</td><td>Ownership + borrowing, affine types</td><td>Ownership + borrowing, types <strong>linear by default</strong></td></tr>
+<tr><td>Operators</td><td>Runtime checks / panics on overflow in debug</td><td>Operators and indexing create <strong>proof goals</strong> instead of runtime checks</td></tr>
+<tr><td>Proof layer</td><td>External tools (Kani, Creusot, Verus) bolted on</td><td>Built in: AnTT cubical type theory, specs/proofs beside the code</td></tr>
+<tr><td>Platforms</td><td>Everywhere</td><td>x86-64 Linux only, no glibc, AVX2 assumed</td></tr>
+<tr><td>Binaries / packages</td><td>rustup, crates.io, huge ecosystem</td><td>No release binaries, no package registry, Bazel monorepo assumed</td></tr>
+<tr><td>Standard library</td><td>Complete</td><td>Incomplete (e.g. no process spawn; functional contracts largely absent)</td></tr>
+<tr><td>Build cost</td><td>Minutes on a laptop</td><td>Bootstrap 4–6 h on 12 cores / 32 GiB; 16 GiB to use the compiler</td></tr>
+</tbody>
+</table>
+
+<h2>What Rattle proves that Rust does not</h2>
+<p>Rust tells you a program cannot corrupt memory; it says nothing about whether <code>binary_search</code> actually finds the key. In Rattle that claim is a contract — sortedness as a <code>requires</code>, hit/miss behaviour as named <code>ensures</code> clauses — and the build fails until AnTT checks the proof. Two design choices separate Rattle from "Rust + a verifier": the backend itself must prove it preserved the semantics (no trusted LLVM), and the trusted remainder — the source-to-MIR frontend, AnTT, and the x86 model — is enumerated in upstream's threat model. We walk the whole chain in <a href="chapters/06-verification-chain-and-trust-gaps.html">chapter 06: verification chain &amp; trust gaps</a>, and the contract mechanics in <a href="chapters/04-contracts-and-proofs.html">chapter 04: contracts &amp; proofs</a>.</p>
+<p>Rattle even has a <strong>Rust dialect</strong> (<code>#![dialect(Rust)]</code> or <code>.rs</code> files): ordinary Rust-like code where overflows panic and floats may be NaN — but there only safety is proved, not correctness. It is an on-ramp, not equivalence.</p>
+
+<h2>Where Rust wins today</h2>
+<p>Everywhere production matters: maturity, ecosystem, platforms, hiring, tooling, and a standard library that exists. Anthropic itself says Rattle is not maintained, not security audited, and not for verifying untrusted code. If you are shipping a product, the answer is Rust (or your current stack) — see the honest anti-use-cases in <a href="chapters/07-ideal-use-cases.html">chapter 07: ideal use cases</a>.</p>
+
+<h2>Where Rattle is genuinely interesting</h2>
+<p>High-cost-of-error code where "it compiles and tests pass" is not enough: cryptography, compression (the verified zlib demo), parsers and protocols, ledger cores, and verifying AI-generated code. It is also a research object: a compiler written in itself, an x86/Linux model that boots Linux and runs GCC, Python and Doom. Our <a href="chapters/08-project-ideas.html">12 ranked project ideas</a> sketch contracts for each, and all seven of our examples — including Persian digit conversion and Jalali leap years — are compiled and proved in CI.</p>
+
+<h2>FAQ</h2>
+<h3>Is Rattle a replacement for Rust?</h3>
+<p>No. Rattle is Anthropic's unmaintained research preview for x86-64 Linux with no release binaries and an incomplete standard library. Rust is a mature production language. Rattle explores what Rust does not attempt: machine-checked functional correctness down to executable bytes.</p>
+<h3>What does Rattle prove that Rust does not?</h3>
+<p>Rust proves memory and thread safety at source level and trusts its LLVM backend. Rattle additionally proves requires/ensures contracts about what each function computes, with AnTT proof terms checked through a verified backend against an x86/Linux model — the guarantee reaches the executable bytes, modulo the trusted frontend and AnTT itself.</p>
+<h3>Can Rattle compile Rust code?</h3>
+<p>Rattle has a Rust dialect (<code>#![dialect(Rust)]</code> or <code>.rs</code> files) where ordinary Rust-like code runs with panicking overflow and NaN floats, but only safety is proved there, not functional correctness.</p>
+
+<section lang="fa" dir="rtl">
+<h2>خلاصه فارسی: مقایسه‌ی Rattle و Rust</h2>
+<p>Rust ایمنی حافظه را در سطح سورس تضمین می‌کند و به کامپایلرش اعتماد دارد؛ Rattle علاوه بر آن، درستی عملکردی هر تابع را با قرارداد <code>requires</code>/<code>ensures</code> و اثبات ماشینی AnTT تا بایت‌های اجرایی x86 می‌رساند. اما Rattle نسخه‌ی پژوهشی و بدون نگهداری Anthropic است، فقط روی لینوکس x86-64 اجرا می‌شود و کتابخانه‌ی استانداردش ناقص است؛ برای محصول واقعی Rust انتخاب درست است و Rattle برای یادگیری و پژوهش راستی‌آزمایی صوری. آموزش کامل فارسی در <a href="fa.html">صفحه‌ی آموزش زبان برنامه‌نویسی Rattle</a>.</p>
+</section>
+</main>
+<footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> · <a href="https://github.com/Beig-Rules/awesome-rattle">Star awesome-rattle on GitHub</a> · Rattle is Anthropic's research preview — not production software.</footer>
+</body>
+</html>

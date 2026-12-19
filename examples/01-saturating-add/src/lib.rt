@@ -1,0 +1,16 @@
+#![targets("x86_64-linux")]
+
+// Saturating addition: x + y, capped at u32::MAX instead of overflowing.
+// جمع اشباعی: اگر حاصل از سقف u32 رد شود، روی همان سقف می‌ایستد.
+// Pattern: #[total] + ensures { result ≡ specs.… } from rattle/docs/GUIDE.md (max example).
+#[total]
+pub fn saturating_add(x: u32, y: u32) -> u32
+    ensures { result ≡ specs.sat_add x y }
+    ensures bounded { result ≤ 4294967295 }
+{
+    if x > u32::MAX - y {
+        u32::MAX
+    } else {
+        x + y
+    }
+}
